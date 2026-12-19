@@ -1,6 +1,6 @@
 # Fader TV
 
-Canal de televisión online que transmite las 24 horas los videos de [Luis Fader en YouTube](https://www.youtube.com/@LocodelSur), con **programación fija**: todos los espectadores ven lo mismo en el mismo momento, como en la tele.
+Canal de televisión online ([luisfader31.github.io/fadertv](https://luisfader31.github.io/fadertv/)) que transmite las 24 horas los videos de [Luis Fader en YouTube](https://www.youtube.com/@LocodelSur), con **programación fija**: todos los espectadores ven lo mismo en el mismo momento, como en la tele.
 
 Funciona igual que [Radio Fader](https://github.com/luisfader/radiofader): no hay servidor de emisión. La grilla es un archivo JSON y el reproductor web mira la hora del canal, busca qué está al aire y salta al segundo exacto.
 
