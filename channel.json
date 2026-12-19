@@ -1,0 +1,26 @@
+{
+  "id": "fadertv",
+  "name": "Fader TV",
+  "tagline": "Los videos de Luis Fader, las 24 horas",
+  "lang": "es",
+  "timezone": "Europe/Moscow",
+  "timeNote": "hora de Moscú",
+  "seed": 2412,
+  "ident": { "seconds": 6 },
+  "rules": {
+    "_note": "noRepeatWithin: cuántos videos tienen que pasar antes de repetir uno.",
+    "noRepeatWithin": 20
+  },
+  "dayparts": [
+    { "from": "00:00", "to": "06:00", "name": "Trasnoche" },
+    { "from": "06:00", "to": "12:00", "name": "Mañana" },
+    { "from": "12:00", "to": "19:00", "name": "Tarde" },
+    { "from": "19:00", "to": "24:00", "name": "Noche" }
+  ],
+  "selection": {
+    "_note": "Qué videos del canal entran solos. Para forzar uno: \"include\": true o false en catalog/videos.json.",
+    "minSeconds": 20,
+    "minViews": 25,
+    "excludeTitles": ["Another Video", "My Edited Video", "Loco's video"]
+  }
+}

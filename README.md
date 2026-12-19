@@ -1,0 +1,46 @@
+# Fader TV
+
+Canal de televisión online que transmite las 24 horas los videos de [Luis Fader en YouTube](https://www.youtube.com/@LocodelSur), con **programación fija**: todos los espectadores ven lo mismo en el mismo momento, como en la tele.
+
+Funciona igual que [Radio Fader](https://github.com/luisfader/radiofader): no hay servidor de emisión. La grilla es un archivo JSON y el reproductor web mira la hora del canal, busca qué está al aire y salta al segundo exacto.
+
+## Cómo funciona
+
+1. **Catálogo** (`catalog/videos.json`): todos los videos del canal de YouTube, con su duración y vistas. `include: true` = sale al aire.
+2. **Canal** (`channel.json`): nombre, zona horaria, franjas del día, reglas de rotación y qué videos entran solos (`selection`).
+3. **Grilla** (`schedule.json`): la genera `tools/build-schedule.mjs`. Es una semana fija, domingo a sábado. Antes de cada video va una cortina de 6 segundos con el logo de Fader TV, que da tiempo a cargar el siguiente.
+4. **Reproductor** (`index.html` + `player/`): usa el reproductor oficial de YouTube. Si un video se atrasa (red lenta o publicidad) lo vuelve a poner en hora; si un video no se puede mostrar, deja la cortina hasta que empiece el siguiente.
+
+## Qué está al aire
+
+Entran solos los videos de al menos 20 segundos y 25 vistas, salvo los de título genérico («Another Video», «My Edited Video», «Loco's video»). Hoy son 38 de 62 videos, unas 2 h 47 min que rotan sin repetir un video antes de 20 emisiones.
+
+Para sumar o sacar un video a mano, en `catalog/videos.json`:
+
+```json
+{ "id": "t_JHkl3MF9U", "title": "Linita", "include": true, "manual": true }
+```
+
+`manual: true` hace que el importador respete esa decisión. Después:
+
+```sh
+node tools/build-schedule.mjs
+```
+
+## Cuando subís videos nuevos a YouTube
+
+```sh
+yt-dlp --flat-playlist -J "https://www.youtube.com/@LocodelSur/videos" > /tmp/canal.json
+node tools/import-youtube.mjs /tmp/canal.json
+node tools/build-schedule.mjs
+npm test
+```
+
+Cada video tiene que ser público o no listado y tener activada «Permitir inserción» en YouTube Studio.
+
+## Probar en la compu
+
+```sh
+python3 -m http.server 8000   # y abrir http://localhost:8000
+npm test                      # revisa que la grilla cubra las 24 horas sin huecos
+```

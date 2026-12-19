@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fader TV</title>
+<meta name="description" content="Fader TV: los videos de Luis Fader, las 24 horas, con programación fija.">
+<meta name="theme-color" content="#0b0d1a">
+<link rel="stylesheet" href="player/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23ff4d6d%22/%3E%3C/svg%3E">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="logo"><span class="dot"></span><h1 id="name">Fader TV</h1></div>
+    <p id="tagline" class="muted"></p>
+  </header>
+
+  <section class="screen">
+    <div id="yt"></div>
+    <div id="ident" class="ident" hidden>
+      <div class="ident-logo"><span class="dot"></span>Fader TV</div>
+      <p id="identText"></p>
+    </div>
+    <div class="bug"><span class="pulse"></span>EN VIVO</div>
+    <button id="sound" class="sound" type="button">🔇 Activar sonido</button>
+  </section>
+
+  <section class="info">
+    <div class="live"><span class="pulse"></span> En vivo · <span id="clock">--:--</span> <small id="tz" class="muted"></small> · <span id="part"></span></div>
+    <h2 id="title">Sintonizando…</h2>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="row muted"><span id="time"></span><span id="status"></span></div>
+  </section>
+
+  <section class="next">
+    <h3>A continuación</h3>
+    <ol id="nextList"></ol>
+  </section>
+
+  <footer class="muted">Todos ven lo mismo al mismo tiempo, como en la tele. Videos de <a id="src" href="https://www.youtube.com/@LocodelSur">Luis Fader en YouTube</a>.</footer>
+</main>
+<script type="module" src="player/tv.js"></script>
+</body>
+</html>

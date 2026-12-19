@@ -1,0 +1,9 @@
+{
+  "name": "fadertv",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "schedule": "node tools/build-schedule.mjs",
+    "test": "node --test"
+  }
+}
