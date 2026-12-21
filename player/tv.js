@@ -49,7 +49,10 @@ $("#sound").addEventListener("click", () => {
   if (!ready) return;
   muted = !muted;
   if (muted) yt.mute(); else { yt.unMute(); yt.setVolume(100); yt.playVideo(); }
-  $("#sound").textContent = muted ? "🔇 Activar sonido" : "🔊 Silenciar";
+  const b = $("#sound");
+  b.classList.toggle("is-muted", muted);
+  b.innerHTML = muted ? '<svg><use href="#i-muted"/></svg><span>Tocá para escuchar</span>' : '<svg><use href="#i-sound"/></svg><span>Silenciar</span>';
+  b.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar");
 });
 
 // Cortina de Fader TV: tapa la pantalla con el logo y un texto.
@@ -59,18 +62,63 @@ function showIdent(text) {
 }
 const nextTitle = L => { const nx = upcoming(G, L, 1)[0]; return nx ? "Enseguida: " + lib(nx.id).title : ""; };
 
+const YT_CHANNEL = $("#ytLink").href;
+const LOWER = 8;    // segundos que el zócalo con el título queda en pantalla al empezar un video
+const SOON = 10;    // segundos antes del final en que se anuncia lo que viene
+let guideKey = "", dayKey = "";
+
 function render(L) {
   const item = lib(L.id);
-  $("#clock").textContent = clock(now().s);
-  $("#part").textContent = daypart(G, L.start).name;
+  const t = now().s;
+  const part = daypart(G, L.start);
+  $("#clock").textContent = clock(t);
+  $("#part").textContent = part.name;
   $("#title").textContent = item.ident ? nextTitle(L) : item.title;
   const total = L.end - L.start;
   $("#bar").style.width = (item.ident ? 0 : Math.min(100, 100 * L.offset / total)) + "%";
   $("#time").textContent = item.ident ? "" : mmss(L.offset) + " / " + mmss(total);
+  $("#left").textContent = item.ident ? "" : "faltan " + mmss(L.left);
   $("#status").textContent = broken === L.key ? "Este video no se puede mostrar acá" : "";
-  $("#nextList").innerHTML = upcoming(G, L, 5)
-    .map(x => `<li><span class="t">${clock(x.start)}</span> ${escapeHTML(lib(x.id).title)}</li>`).join("");
+  $("#ytLink").href = item.youtube ? "https://www.youtube.com/watch?v=" + item.youtube : YT_CHANNEL;
+
+  // Zócalo: el título al empezar, y lo que viene cuando el video está por terminar.
+  const nx = upcoming(G, L, 1)[0];
+  const intro = !item.ident && broken !== L.key && L.offset < LOWER;
+  const outro = !item.ident && broken !== L.key && nx && L.left < SOON && total > 3 * SOON;
+  $("#lower").classList.toggle("on", intro || outro);
+  if (intro || outro) {
+    $("#lowerTag").textContent = intro ? "Ahora" : "Enseguida";
+    $("#lowerTag").classList.toggle("next", !intro);
+    $("#lowerTitle").textContent = intro ? item.title : lib(nx.id).title;
+  }
+
+  const next = upcoming(G, L, 6);
+  const gk = next.map(x => x.wd + ":" + x.start).join();
+  if (gk !== guideKey) {
+    guideKey = gk;
+    $("#nextList").innerHTML = next.map((x, i) => {
+      const v = lib(x.id);
+      return `<li><div class="thumb" style="--h:${hue(v.title)}">${escapeHTML([...v.title.trim()][0] || "")}` +
+        `<img src="https://i.ytimg.com/vi/${encodeURIComponent(v.youtube)}/mqdefault.jpg" alt="" loading="lazy">` +
+        `<span class="dur">${mmss(v.seconds)}</span></div>` +
+        `<div class="meta"><span class="t">${i === 0 ? "Enseguida · " : ""}${clock(x.start)}</span>` +
+        `<span class="ttl">${escapeHTML(v.title)}</span></div></li>`;
+    }).join("");
+  }
+
+  // Franjas del día, con una aguja en la hora actual.
+  const hm = x => { const [h, m] = x.split(":").map(Number); return h * 3600 + m * 60; };
+  if (dayKey !== part.name) {
+    dayKey = part.name;
+    $("#dayStrip").innerHTML = G.dayparts.map(p =>
+      `<div class="slot${p === part ? " on" : ""}" style="--w:${hm(p.to) - hm(p.from)}"><b>${escapeHTML(p.name)}</b><small>${p.from} – ${p.to}</small></div>`
+    ).join("") + `<span class="needle"></span>`;
+  }
+  $("#dayStrip .needle").style.left = (100 * t / 86400) + "%";
 }
+// Si la miniatura de YouTube no carga, queda el color con la inicial.
+$("#nextList").addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.remove(); }, true);
+const hue = s => { let h = 0; for (const c of s) h = (h * 31 + c.codePointAt(0)) % 360; return h; };
 const escapeHTML = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function tick() {
