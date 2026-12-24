@@ -6,7 +6,8 @@
     python3 tools/sync-lyrics.py volny 06-sudba     # rehace esa canción
     node tools/import-album.mjs volny               # marca en album.json las que tienen subtítulos
 
-Las letras salen de luisfadermusica (letras/<mundo>/<canción>.txt), un verso por línea. El texto
+Las letras salen de luisfadermusica (letras/<mundo>/<canción>.txt), un verso por línea. Las que
+allá no están se guardan en albums/<mundo>/letras/<canción>.txt, que tiene prioridad. El texto
 no se toca: un modelo de reconocimiento de voz (MMS, 1,2 GB, se baja una vez) solo busca en qué
 momento se canta cada verso. Escribe albums/<mundo>/subs/<canción>.json con [desde, hasta, verso].
 Necesita ffmpeg. Tarda unos 20 segundos por canción en una compu de 4 núcleos.
@@ -174,8 +175,9 @@ def main():
         dest = ALBUMS / world / "subs" / (name + ".json")
         if name not in only if only else dest.exists():
             continue
+        own = ALBUMS / world / "letras" / (name + ".txt")
         try:
-            text = urllib.request.urlopen(f"{LYRICS}{world}/{name}.txt").read().decode()
+            text = own.read_text() if own.exists() else urllib.request.urlopen(f"{LYRICS}{world}/{name}.txt").read().decode()
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 raise
@@ -183,7 +185,7 @@ def main():
         if not model:
             vocab = json.loads(fetch(MODEL + "vocab.json", CACHE / "vocab.json").read_text())
             model = ort.InferenceSession(str(fetch(MODEL + "onnx/model.onnx", CACHE / "mms.onnx")))
-        lines = [l.strip() for l in text.splitlines() if letters(l, vocab) and l.strip()[0] != "("]  # «(respiro)» no se canta
+        lines = [l.strip() for l in text.splitlines() if letters(l, vocab) and l.strip()[0] not in "(["]  # «(respiro)» o «[Chorus]» no se cantan
         placed, skipped = place(listen(model, track["src"]), lines, vocab)
         dest.parent.mkdir(exist_ok=True)
         dest.write_text("[\n" + ",\n".join(json.dumps(c, ensure_ascii=False) for c in cues(placed)) + "\n]\n")

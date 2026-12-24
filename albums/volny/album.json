@@ -527,7 +527,8 @@
    "seconds": 227,
    "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/03-ya-stanu-utrom.mp3",
    "mood": "E",
-   "disc": 5
+   "disc": 5,
+   "subs": true
   },
   {
    "title": "Львы на холмах",
@@ -630,6 +631,13 @@
    "mood": "M",
    "disc": 6,
    "subs": true
+  },
+  {
+   "title": "Меня",
+   "seconds": 179,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-novye-pesni/menya.mp3",
+   "mood": "E",
+   "disc": 6
   }
  ]
 }

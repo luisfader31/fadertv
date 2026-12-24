@@ -48,6 +48,7 @@ node tools/import-album.mjs volny   # o onde, maschera
 Las canciones que tienen letra en luisfadermusica la muestran en pantalla, verso por verso, en su idioma original. El botón «Subtítulos» los apaga y la elección queda guardada.
 
 - `albums/<disco>/subs/<canción>.json`: un verso por línea, `[desde, hasta, texto]` en segundos. Se puede corregir a mano.
+- `albums/<disco>/letras/<canción>.txt`: letras que no están en luisfadermusica.
 - Los tiempos los calcula `tools/sync-lyrics.py`, que busca cada verso de la letra en la voz de la canción. El texto es el de la letra, no una transcripción: si en la canción se canta algo que no está en la letra, no aparece. Las estrofas que están en la letra pero no se cantan quedan afuera. En 17 canciones difíciles se analizó además la voz separada de la música, paso que la herramienta no hace: si las rehacés, revisá el resultado.
 
 Para sumar canciones nuevas, después de importar el disco:
