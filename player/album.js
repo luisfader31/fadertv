@@ -1,0 +1,187 @@
+// Disco en pantalla: reproduce un álbum en lugar del vivo, con la escena animada.
+// Este archivo solo se carga cuando alguien toca «Escuchar».
+import { mmss } from "./grid.js";
+import { createScene, BARS } from "./scene.js";
+
+const FPS = 24;          // alcanza para agua y barras, y gasta menos de la mitad que 60
+const MAX_WIDTH = 1280;  // más resolución no se nota en movimiento
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Abre el disco. `screen` es la pantalla del canal y `panel` el lugar de los controles.
+export async function openAlbum({ dir, screen, panel, onClose }) {
+  const r = await fetch(dir + "album.json", { cache: "no-cache" });
+  if (!r.ok) throw new Error("album.json " + r.status);
+  const album = await r.json();
+
+  const view = document.createElement("div");
+  view.className = "album-view";
+  view.style.backgroundImage = `url("${dir}escena.webp")`;
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  view.append(canvas);
+  screen.append(view);
+
+  panel.innerHTML = `
+    <div class="album-head"><span class="album-kicker"></span><button type="button" class="album-btn" data-do="close">Volver al vivo</button></div>
+    <h1 class="album-title"></h1>
+    <input class="album-seek" type="range" min="0" max="1000" value="0" aria-label="Posición en la canción">
+    <div class="album-row"><span class="album-time">0:00</span><span class="album-note" role="status"></span><span class="album-total"></span></div>
+    <div class="album-ctl">
+      <button type="button" class="album-btn" data-do="prev">Anterior</button>
+      <button type="button" class="album-btn album-main" data-do="play">Reproducir</button>
+      <button type="button" class="album-btn" data-do="next">Siguiente</button>
+    </div>
+    <ol class="album-list"></ol>`;
+  const $ = s => panel.querySelector(s);
+  $(".album-kicker").textContent = `${album.title} · ${album.author}`;
+  album.tracks.forEach((t, k) => {
+    const b = document.createElement("button"), name = document.createElement("span"), dur = document.createElement("small");
+    b.type = "button"; b.dataset.track = k;
+    name.textContent = t.title; dur.textContent = mmss(t.seconds);
+    b.append(name, dur);
+    const li = document.createElement("li");
+    li.append(b);
+    $(".album-list").append(li);
+  });
+
+  // ── Audio ────────────────────────────────────────────────────────────────
+  const audio = new Audio();
+  audio.crossOrigin = "anonymous"; // necesario para poder leer el espectro
+  audio.preload = "auto";
+  let i = 0, ctx, analyser, bins, edges, failed = 0, closed = false;
+
+  function connect() {
+    if (!ctx) {
+      ctx = new AudioContext({ latencyHint: "playback" });
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.smoothingTimeConstant = .72;
+      analyser.minDecibels = -78; analyser.maxDecibels = -18;
+      ctx.createMediaElementSource(audio).connect(analyser).connect(ctx.destination);
+      bins = new Uint8Array(analyser.frequencyBinCount);
+      // Barras repartidas por octavas, de 45 Hz a 14 kHz, como se escucha.
+      const hz = ctx.sampleRate / analyser.fftSize;
+      edges = Array.from({ length: BARS + 1 }, (_, k) => 45 * (14000 / 45) ** (k / BARS) / hz);
+    }
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
+  }
+  const duration = () => audio.duration || album.tracks[i].seconds;
+
+  function load(k) {
+    i = (k + album.tracks.length) % album.tracks.length;
+    const t = album.tracks[i];
+    audio.src = t.src;
+    $(".album-title").textContent = t.title;
+    $(".album-note").textContent = "";
+    panel.querySelectorAll("[data-track]").forEach((b, n) => n === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: album.author, album: album.title });
+    showTime();
+  }
+  function play() {
+    connect();
+    // Si el navegador no deja sonar sin un toque, queda en pausa con el botón a la vista.
+    audio.play().catch(() => {});
+  }
+  const go = k => { load(k); play(); };
+  function showTime() {
+    if (closed) return;
+    const d = duration();
+    $(".album-seek").value = 1000 * audio.currentTime / d;
+    $(".album-time").textContent = mmss(audio.currentTime);
+    $(".album-total").textContent = mmss(d);
+  }
+
+  audio.addEventListener("timeupdate", showTime);
+  audio.addEventListener("ended", () => go(i + 1));
+  audio.addEventListener("play", () => { $(".album-main").textContent = "Pausar"; start(); });
+  audio.addEventListener("pause", () => { $(".album-main").textContent = "Reproducir"; });
+  audio.addEventListener("playing", () => { failed = 0; });
+  audio.addEventListener("error", () => {
+    if (closed) return;
+    // Una canción que no carga se saltea; si fallan todas, no insiste.
+    if (++failed < album.tracks.length) go(i + 1);
+    else $(".album-note").textContent = "No se pudo cargar la música";
+  });
+
+  // ── Dibujo ───────────────────────────────────────────────────────────────
+  // El reloj de dibujo solo existe mientras suena y la pestaña está a la vista.
+  const bars = new Float32Array(BARS);
+  let scene = null, timer = 0, clock = 0, last = 0;
+  function frame() {
+    const at = performance.now();
+    clock += Math.min(.1, (at - last) / 1000); last = at;
+    let peak = 0;
+    if (analyser && !audio.paused) analyser.getByteFrequencyData(bins);
+    else bins?.fill(0);
+    for (let k = 0; k < BARS; k++) {
+      let v = 0;
+      if (bins) {
+        const a = edges[k], z = edges[k + 1];
+        if (z - a < 1) { const n = Math.floor(a), q = a - n; v = bins[n] * (1 - q) + bins[n + 1] * q; } // graves: entre dos valores
+        else for (let n = Math.floor(a); n < z; n++) v = Math.max(v, bins[n]);
+      }
+      v = (v / 255) ** 1.5;
+      bars[k] = Math.max(v, bars[k] * .82);
+      peak = Math.max(peak, bars[k]);
+    }
+    const bass = (bars[2] + bars[4] + bars[6] + bars[8]) / 4;
+    scene.draw({ time: still ? 0 : clock, progress: audio.currentTime / duration(), bass: still ? 0 : bass, bars });
+    if (audio.paused && peak < .004) stop(); // en pausa: las barras bajan y no se dibuja más
+  }
+  function start() {
+    if (!scene || timer || document.hidden) return;
+    last = performance.now();
+    timer = setInterval(frame, 1000 / FPS);
+  }
+  function stop() { clearInterval(timer); timer = 0; }
+  const onVisible = () => {
+    if (document.hidden) stop();
+    else if (!audio.paused) { connect(); start(); }
+  };
+  document.addEventListener("visibilitychange", onVisible);
+  const fit = new ResizeObserver(() => {
+    const w = Math.min(MAX_WIDTH, Math.round(view.clientWidth * Math.min(2, devicePixelRatio)));
+    if (!w) return;
+    canvas.width = w; canvas.height = Math.round(w * 9 / 16);
+    if (scene) frame();
+  });
+
+  // ── Controles ────────────────────────────────────────────────────────────
+  function close() {
+    closed = true;
+    stop(); fit.disconnect();
+    document.removeEventListener("visibilitychange", onVisible);
+    audio.pause(); audio.removeAttribute("src"); audio.load();
+    ctx?.close(); scene?.destroy();
+    panel.removeEventListener("click", onClick);
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.metadata = null;
+      for (const a of ["previoustrack", "nexttrack"]) navigator.mediaSession.setActionHandler(a, null);
+    }
+    view.remove(); panel.replaceChildren();
+    onClose();
+  }
+  const actions = { close, prev: () => go(i - 1), next: () => go(i + 1), play: () => audio.paused ? play() : audio.pause() };
+  function onClick(e) {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.track) go(+b.dataset.track);
+    else actions[b.dataset.do]?.();
+  }
+  panel.addEventListener("click", onClick);
+  $(".album-seek").addEventListener("input", e => { audio.currentTime = duration() * e.target.value / 1000; });
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.setActionHandler("previoustrack", actions.prev);
+    navigator.mediaSession.setActionHandler("nexttrack", actions.next);
+  }
+
+  go(0);
+  createScene(canvas, dir + "escena.webp", dir + "mascara.webp").then(s => {
+    if (closed) return s?.destroy();
+    scene = s;
+    if (!s) { canvas.remove(); return; }
+    fit.observe(view);
+    canvas.addEventListener("webglcontextlost", () => { stop(); scene = null; canvas.remove(); });
+    if (!audio.paused) start();
+  }).catch(() => canvas.remove());
+}

@@ -1,0 +1,40 @@
+/* Disco en pantalla. Solo usa las variables de color del canal, para que siga
+   al diseño general aunque cambie. */
+.album-card { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.album-card img { width: 112px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; flex: none; }
+.album-card div { flex: 1; min-width: 0; }
+.album-card b { display: block; font-size: 1.05rem; line-height: 1.25; }
+.album-card small { color: var(--muted); }
+.album-view { position: absolute; inset: 0; background: #0b0b1c center / cover; }
+.album-view canvas { display: block; width: 100%; height: 100%; }
+/* Con un disco puesto se esconde lo que es del vivo. */
+.on-album .now, .on-album .album-card, .on-album .sound, .on-album .lower, .on-album .ident { display: none; }
+.on-album .live-tag { visibility: hidden; }
+
+.album-panel:empty { display: none; }
+.album-panel { padding: 20px 4px 4px; }
+.album-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.album-kicker { color: var(--muted); font-size: .9rem; }
+.album-title { font-weight: 800; font-size: clamp(1.5rem, 3.2vw, 2.4rem); line-height: 1.1; margin: 10px 0 14px; text-wrap: balance; }
+.album-seek { display: block; width: 100%; height: 24px; margin: 0; accent-color: var(--red); cursor: pointer; }
+.album-row { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.album-ctl { display: flex; gap: 8px; margin: 14px 0 18px; }
+.album-btn { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font: 600 .92rem/1 var(--body); cursor: pointer; white-space: nowrap; }
+.album-btn:hover { border-color: currentColor; }
+.album-btn.album-main { background: var(--ink); color: var(--bg); min-width: 128px; }
+.album-btn:focus-visible, .album-list button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.album-list { list-style: none; counter-reset: n; margin: 0; padding: 0; columns: 2; column-gap: 20px; }
+.album-list li { counter-increment: n; break-inside: avoid; }
+.album-list button { display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 44px; padding: 11px 8px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.album-list button::before { content: counter(n); color: var(--muted); min-width: 1.4em; text-align: right; font-variant-numeric: tabular-nums; }
+.album-list span { flex: 1; min-width: 0; }
+.album-list small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.album-list button:hover, .album-list [aria-current] { background: var(--line); }
+.album-list [aria-current] { font-weight: 700; }
+@media (max-width: 560px) {
+  .album-list { columns: 1; }
+  .album-ctl .album-btn { flex: 1; padding: 0 10px; }
+  .album-card { flex-wrap: wrap; }
+  .album-card img { width: 84px; }
+  .album-card .album-btn { width: 100%; }
+}
