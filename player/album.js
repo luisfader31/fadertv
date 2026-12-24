@@ -1,7 +1,7 @@
 // Disco en pantalla: reproduce un álbum en lugar del vivo, con la escena animada.
 // Este archivo solo se carga cuando alguien toca «Escuchar».
 import { mmss } from "./grid.js";
-import { createScene, BARS } from "./scene.js";
+import { createStage, BARS } from "./scene.js";
 
 const FPS = 24;          // alcanza para agua y barras, y gasta menos de la mitad que 60
 const MAX_WIDTH = 1280;  // más resolución no se nota en movimiento
@@ -9,13 +9,14 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Abre el disco. `screen` es la pantalla del canal y `panel` el lugar de los controles.
 export async function openAlbum({ dir, screen, panel, onClose }) {
-  const r = await fetch(dir + "album.json", { cache: "no-cache" });
-  if (!r.ok) throw new Error("album.json " + r.status);
-  const album = await r.json();
+  const [album, scenes] = await Promise.all(["album.json", "scenes.json"].map(async f => {
+    const r = await fetch(dir + f, { cache: "no-cache" });
+    if (!r.ok) throw new Error(f + " " + r.status);
+    return r.json();
+  }));
 
   const view = document.createElement("div");
   view.className = "album-view";
-  view.style.backgroundImage = `url("${dir}escena.webp")`;
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   view.append(canvas);
@@ -31,17 +32,30 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
       <button type="button" class="album-btn album-main" data-do="play">Reproducir</button>
       <button type="button" class="album-btn" data-do="next">Siguiente</button>
     </div>
-    <ol class="album-list"></ol>`;
+    <div class="album-list"></div>`;
   const $ = s => panel.querySelector(s);
   $(".album-kicker").textContent = `${album.title} · ${album.author}`;
+  // Un disco solo va como lista; si hay varios, cada uno se pliega con su nombre.
+  const lists = album.discs.map(name => {
+    const ol = document.createElement("ol");
+    if (album.discs.length === 1) $(".album-list").append(ol);
+    else {
+      const box = document.createElement("details"), head = document.createElement("summary");
+      head.textContent = name;
+      box.append(head, ol);
+      $(".album-list").append(box);
+    }
+    return ol;
+  });
   album.tracks.forEach((t, k) => {
-    const b = document.createElement("button"), name = document.createElement("span"), dur = document.createElement("small");
+    const b = document.createElement("button"), num = document.createElement("small"), name = document.createElement("span"), dur = document.createElement("small");
     b.type = "button"; b.dataset.track = k;
-    name.textContent = t.title; dur.textContent = mmss(t.seconds);
-    b.append(name, dur);
+    const ol = lists[t.disc || 0];
+    num.textContent = ol.children.length + 1; name.textContent = t.title; dur.textContent = mmss(t.seconds);
+    b.append(num, name, dur);
     const li = document.createElement("li");
     li.append(b);
-    $(".album-list").append(li);
+    ol.append(li);
   });
 
   // ── Audio ────────────────────────────────────────────────────────────────
@@ -74,6 +88,9 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
     $(".album-title").textContent = t.title;
     $(".album-note").textContent = "";
     panel.querySelectorAll("[data-track]").forEach((b, n) => n === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    const box = lists[t.disc || 0].closest("details");
+    if (box && !box.open) lists.forEach(ol => { ol.parentNode.open = ol.parentNode === box; });
+    setScene(scenes[i % scenes.length]); // con varias escenas, cambia en cada canción
     if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: album.author, album: album.title });
     showTime();
   }
@@ -106,7 +123,9 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
   // ── Dibujo ───────────────────────────────────────────────────────────────
   // El reloj de dibujo solo existe mientras suena y la pestaña está a la vista.
   const bars = new Float32Array(BARS);
-  let scene = null, timer = 0, clock = 0, last = 0;
+  const stage = createStage(canvas);
+  if (!stage) canvas.remove();
+  let timer = 0, clock = 0, last = 0;
   function frame() {
     const at = performance.now();
     clock += Math.min(.1, (at - last) / 1000); last = at;
@@ -125,11 +144,20 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
       peak = Math.max(peak, bars[k]);
     }
     const bass = (bars[2] + bars[4] + bars[6] + bars[8]) / 4;
-    scene.draw({ time: still ? 0 : clock, progress: audio.currentTime / duration(), bass: still ? 0 : bass, bars });
+    stage.draw({ time: still ? 0 : clock, progress: audio.currentTime / duration(), bass: still ? 0 : bass, bars });
     if (audio.paused && peak < .004) stop(); // en pausa: las barras bajan y no se dibuja más
   }
+  // La imagen fija queda detrás: es lo que se ve sin WebGL o mientras carga.
+  function setScene(next) {
+    view.style.backgroundImage = `url("${dir}${next.image}")`;
+    stage?.show(next, dir).then(() => {
+      if (closed) return;
+      if (audio.paused) { last = performance.now(); frame(); } else start();
+    }).catch(() => canvas.remove());
+  }
+  canvas.addEventListener("webglcontextlost", () => { stop(); canvas.remove(); });
   function start() {
-    if (!scene || timer || document.hidden) return;
+    if (!stage?.ready || timer || document.hidden) return;
     last = performance.now();
     timer = setInterval(frame, 1000 / FPS);
   }
@@ -143,7 +171,7 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
     const w = Math.min(MAX_WIDTH, Math.round(view.clientWidth * Math.min(2, devicePixelRatio)));
     if (!w) return;
     canvas.width = w; canvas.height = Math.round(w * 9 / 16);
-    if (scene) frame();
+    if (stage?.ready) frame();
   });
 
   // ── Controles ────────────────────────────────────────────────────────────
@@ -152,7 +180,7 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
     stop(); fit.disconnect();
     document.removeEventListener("visibilitychange", onVisible);
     audio.pause(); audio.removeAttribute("src"); audio.load();
-    ctx?.close(); scene?.destroy();
+    ctx?.close(); stage?.destroy();
     panel.removeEventListener("click", onClick);
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = null;
@@ -175,13 +203,6 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
     navigator.mediaSession.setActionHandler("nexttrack", actions.next);
   }
 
+  fit.observe(view);
   go(0);
-  createScene(canvas, dir + "escena.webp", dir + "mascara.webp").then(s => {
-    if (closed) return s?.destroy();
-    scene = s;
-    if (!s) { canvas.remove(); return; }
-    fit.observe(view);
-    canvas.addEventListener("webglcontextlost", () => { stop(); scene = null; canvas.remove(); });
-    if (!audio.paused) start();
-  }).catch(() => canvas.remove());
 }
