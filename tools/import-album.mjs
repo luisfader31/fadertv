@@ -26,10 +26,11 @@ const world = worlds.find(w => w.id === id);
 if (!world) { console.error(`No existe el mundo «${id}» en data.js`); process.exit(1); }
 
 const seconds = d => d.split(":").reduce((a, x) => a * 60 + +x, 0);
-const tracks = world.discs.flatMap((d, disc) => d.tracks.map(t => ({
+const tracks = world.discs.flatMap((d, disc) => d.tracks.map((t, k) => ({
   title: t.t + (t.o ? ` (${t.o})` : ""),
   seconds: seconds(t.d),
   src: new URL(t.src, SITE).href,
+  ...(d.mood?.[k] && { mood: d.mood[k] }), // A amor, L lluvia, F lucha, M misterio, E esperanza
   ...(disc && { disc }), // posición en «discs»; sin el campo, es el primero
 })));
 const discs = world.discs.map(d => d.name[world.lang] || d.name.es);

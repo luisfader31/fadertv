@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { lightAt } from "../player/scene.js";
+import { lightAt, boltAt, pickScenes, BOLT_EVERY } from "../player/scene.js";
 
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const ids = [...read("index.html").matchAll(/data-album="([\w-]+)"/g)].map(m => m[1]);
@@ -34,3 +34,23 @@ for (const id of ids) {
     }
   });
 }
+
+test("las canciones misteriosas de Волны любви van con las escenas de lluvia, y solo ellas", () => {
+  const A = JSON.parse(read("albums/volny/album.json")), S = JSON.parse(read("albums/volny/scenes.json"));
+  const got = pickScenes(A.tracks, S);
+  assert.ok(A.tracks.some(t => t.mood === "M"));
+  A.tracks.forEach((t, i) => assert.equal(got[i].effect === "rain", t.mood === "M", t.title));
+  assert.equal(new Set(got).size, S.length); // se usan todas
+});
+
+test("los relámpagos son suaves: nunca más de uno por ciclo ni cambios bruscos", () => {
+  const dt = 1 / 24;
+  let last = 0, rising = false, count = 0;
+  for (let t = 0; t < BOLT_EVERY * 40; t += dt) {
+    const [f] = boltAt(t);
+    assert.ok(Math.abs(f - last) < .1, `salto en ${t}`);
+    if (f > last && !rising) count++;
+    rising = f > last; last = f;
+  }
+  assert.ok(count <= 40);
+});

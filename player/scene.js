@@ -4,7 +4,7 @@
 // calcula en la placa de video, sin video que descargar ni decodificar.
 //
 // Cada escena se describe en albums/<disco>/scenes.json. Su máscara lleva en rojo la
-// zona que se mueve (agua o ventana), en verde las luces y en azul el halo.
+// zona que se mueve (agua, ventana o cielo de tormenta), en verde las luces y en azul el halo.
 export const BARS = 48;
 
 const VERT = `attribute vec2 p; varying vec2 v;
@@ -20,6 +20,7 @@ varying vec2 v;
 uniform sampler2D img, mask;
 uniform vec3 tint;      // color del ambiente según el momento
 uniform float t, lamp, hor;  // segundos, brillo de las luces, altura del horizonte
+uniform vec3 bolt;       // relámpago: fuerza y posición
 uniform vec4 b[${BARS / 4}];
 float bar(float i) {
   float k = floor(i / 4.), m = i - k * 4.;
@@ -42,9 +43,35 @@ void main() {
   // Con la máscara en origen y destino, lo que no es agua no se deforma.
   float w = texture2D(mask, v).r;
   w *= smoothstep(.6, 1., texture2D(mask, v + d).r);
+#ifdef RAIN
+  // Arriba del horizonte la máscara es cielo: no ondula, corren las nubes.
+  w *= step(hor, v.y);
+#endif
   vec2 uv = v + d * w;
   vec3 m = texture2D(mask, uv).rgb;
   vec3 s = texture2D(img, uv).rgb;
+#ifdef RAIN
+  if (v.y < hor && m.r > 0.) {
+    // Dos copias que avanzan desfasadas y se funden: las nubes corren sin saltos.
+    vec2 wind = vec2(.085, -.012) * (1.15 - v.y);
+    wind.y += sin(v.x * 9. + t * .12) * .012;
+    float p0 = fract(t / 18.), p1 = fract(t / 18. + .5);
+    vec2 d0 = wind * (p0 - .5), d1 = wind * (p1 - .5);
+    vec3 s0 = texture2D(img, v + d0 * smoothstep(.5, 1., texture2D(mask, v + d0).r) * m.r).rgb;
+    vec3 s1 = texture2D(img, v + d1 * smoothstep(.5, 1., texture2D(mask, v + d1).r) * m.r).rgb;
+    s = mix(s0, s1, abs(2. * p0 - 1.));
+    // Relámpago lejano: ilumina las nubes desde adentro, más las claras.
+    vec2 q = (v - bolt.yz) * vec2(1.5, 1.9);
+    s += (s * 1.5 + .03) * vec3(.85, .85, 1.1) * bolt.x * exp(-dot(q, q) * 5.) * m.r;
+  }
+  // Anillos de las gotas en los charcos.
+  vec2 g = vec2(v.x * 26., (v.y - hor) * 60. / (.55 + near));
+  vec2 cell = floor(g);
+  float seed = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
+  float age = fract(t * .75 + seed), ring = length(fract(g) - .5) - age * .46;
+  s += w * smoothstep(.07, 0., abs(ring)) * (1. - age) * step(.45, seed) * vec3(.20, .20, .27);
+  s *= 1. + bolt.x * .10;
+#endif
   // El brillo va por manchas, para que no se vean renglones parejos.
   float patches = .5 + .5 * sin(v.x * 23. + t * .6 + sin(v.y * 31. * f) * 2.);
   float glint = 1. + w * a * c * patches * (.06 + .14 * near);
@@ -69,7 +96,14 @@ varying vec4 k;  // ángulo, giro de canto, color, brillo
 varying vec2 at;
 float h(float x) { return fract(sin(x * 12.9898) * 43758.5453); }
 void main() {
-#ifdef SNOW
+#ifdef RAIN
+  // Seis de cada diez son hilos claros; el resto, gotas negras más grandes.
+  float dark = step(.6, h(n + .2)), q = t * (1.1 + .5 * h(n + .3)) + h(n);
+  float turn = floor(q), y = fract(q) * 1.16 - .08;
+  float x = h(n * 1.7 + turn) * 1.25 - y * .21;
+  gl_PointSize = width * mix(.030 + .018 * h(n + .5), .022 + .022 * h(n + .5) * h(n + .4), dark);
+  k = vec4(0., 0., dark, mix(.36, .88, dark));
+#elif defined(SNOW)
   float speed = .035 + .05 * h(n + .3), q = t * speed + h(n);
   float turn = floor(q), y = fract(q) * 1.04 - .02;
   float x = h(n * 1.7 + turn) + sin(t * .5 + n) * .012;
@@ -99,7 +133,13 @@ uniform vec3 tint;
 uniform float width;
 void main() {
   vec2 p = gl_PointCoord - .5;
-#ifdef SNOW
+#ifdef RAIN
+  // Trazo inclinado que se afina hacia arriba, con la gota en la punta.
+  float along = dot(p, vec2(-.36, .933)), side = abs(dot(p, vec2(.933, .36)));
+  float tail = smoothstep(-.46, .36, along) * smoothstep(.46, .40, along);
+  float a = smoothstep(1., .4, side / (.004 + mix(.016, .062, k.z) * tail)) * step(abs(along), .46) * k.w * (.25 + .75 * tail);
+  gl_FragColor = vec4(mix(vec3(.74, .74, .95), vec3(.035, .03, .06), k.z), a);
+#elif defined(SNOW)
   // Los copos solo se ven a través de los vidrios.
   vec2 v = vec2(gl_FragCoord.x / width, 1. - gl_FragCoord.y / (width * .5625));
   float a = smoothstep(.5, .15, length(p)) * k.w * texture2D(mask, v).r;
@@ -125,6 +165,28 @@ export function lightAt(light, p) {
   const [p0, a, la] = light[i - 1], [p1, z, lz] = light[i];
   const k = (p - p0) / (p1 - p0), mix = (x, y) => x + (y - x) * k;
   return { tint: a.map((x, j) => mix(x, z[j])), lamp: mix(la, lz) };
+}
+
+// Relámpagos lejanos: uno cada 14 segundos más o menos, que crece y se apaga despacio.
+// Nunca parpadea, para no molestar a personas fotosensibles.
+export const BOLT_EVERY = 14;
+export function boltAt(time) {
+  const n = Math.floor(time / BOLT_EVERY), r = k => { const x = Math.sin(n * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+  const s = time - n * BOLT_EVERY - 4 - r(1) * 5;
+  const force = s <= 0 ? 0 : s < .5 ? s / .5 : Math.exp(-(s - .5) / .7);
+  return [force * (.6 + .4 * r(2)), .5 + .42 * r(3), .1 + .3 * r(4)];
+}
+
+// Qué escena va con cada canción: las que tienen «mood» son para las canciones de ese
+// ánimo y las demás para el resto. Dentro de cada grupo se turnan.
+export function pickScenes(tracks, scenes) {
+  const turn = {};
+  return tracks.map(({ mood }) => {
+    const own = scenes.filter(s => s.mood && s.mood === mood), key = own.length ? mood : "";
+    const pool = own.length ? own : scenes.filter(s => !s.mood);
+    turn[key] = (turn[key] ?? -1) + 1;
+    return pool[turn[key] % pool.length];
+  });
 }
 
 const loadImage = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -176,8 +238,8 @@ export function createStage(canvas) {
       wanted = next;
       const pics = await Promise.all([loadImage(dir + next.image), loadImage(dir + next.mask)]);
       if (wanted !== next) return;
-      const define = next.effect === "snow" ? "#define SNOW\n" : "";
-      const count = Math.min(256, next.snow || next.leaves || 0);
+      const define = { snow: "#define SNOW\n", rain: "#define RAIN\n" }[next.effect] || "";
+      const count = Math.min(256, next.drops || next.snow || next.leaves || 0);
       const back = program("back", VERT, FRAG, define), fall = count ? program("fall", FALL_VERT, FALL_FRAG, define) : null;
       pics.forEach((pic, i) => {
         gl.activeTexture(gl.TEXTURE0 + i);
@@ -195,6 +257,7 @@ export function createStage(canvas) {
       gl.uniform1f(back.u.lamp, l.lamp + bass * .5);
       gl.uniform1f(back.u.t, time);
       gl.uniform1f(back.u.hor, scene.horizon || 0);
+      if (back.u.bolt) gl.uniform3fv(back.u.bolt, boltAt(time));
       gl.uniform4fv(back.u.b, bars);
       gl.bindBuffer(gl.ARRAY_BUFFER, quad);
       gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);

@@ -1,7 +1,7 @@
 // Disco en pantalla: reproduce un álbum en lugar del vivo, con la escena animada.
 // Este archivo solo se carga cuando alguien toca «Escuchar».
 import { mmss } from "./grid.js";
-import { createStage, BARS } from "./scene.js";
+import { createStage, pickScenes, BARS } from "./scene.js";
 
 const FPS = 24;          // alcanza para agua y barras, y gasta menos de la mitad que 60
 const MAX_WIDTH = 1280;  // más resolución no se nota en movimiento
@@ -58,6 +58,8 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
     ol.append(li);
   });
 
+  const sceneOf = pickScenes(album.tracks, scenes);
+
   // ── Audio ────────────────────────────────────────────────────────────────
   const audio = new Audio();
   audio.crossOrigin = "anonymous"; // necesario para poder leer el espectro
@@ -90,7 +92,7 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
     panel.querySelectorAll("[data-track]").forEach((b, n) => n === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
     const box = lists[t.disc || 0].closest("details");
     if (box && !box.open) lists.forEach(ol => { ol.parentNode.open = ol.parentNode === box; });
-    setScene(scenes[i % scenes.length]); // con varias escenas, cambia en cada canción
+    setScene(sceneOf[i]);
     if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: album.author, album: album.title });
     showTime();
   }
