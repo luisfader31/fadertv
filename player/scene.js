@@ -1,9 +1,10 @@
-// Escena de un disco: una imagen fija que cobra vida en un solo dibujo de WebGL.
-// El agua ondula, la luz va del atardecer a la noche y al amanecer, los faroles
-// laten con los graves y abajo va el espectro. Todo se calcula en la placa de video,
-// sin video que descargar ni decodificar.
+// Escenas de los discos: una imagen fija que cobra vida con WebGL.
+// El agua ondula o cae nieve tras la ventana, bajan hojas y pétalos, la luz cambia a lo
+// largo de la canción, los faroles laten con los graves y abajo va el espectro. Todo se
+// calcula en la placa de video, sin video que descargar ni decodificar.
 //
-// mascara.webp: rojo = agua, verde = luces (faroles, ventanas, reflejos), azul = halo.
+// Cada escena se describe en albums/<disco>/scenes.json. Su máscara lleva en rojo la
+// zona que se mueve (agua o ventana), en verde las luces y en azul el halo.
 export const BARS = 48;
 
 const VERT = `attribute vec2 p; varying vec2 v;
@@ -18,7 +19,7 @@ precision mediump float;
 varying vec2 v;
 uniform sampler2D img, mask;
 uniform vec3 tint;      // color del ambiente según el momento
-uniform float t, lamp;  // segundos, brillo de los faroles
+uniform float t, lamp, hor;  // segundos, brillo de las luces, altura del horizonte
 uniform vec4 b[${BARS / 4}];
 float bar(float i) {
   float k = floor(i / 4.), m = i - k * 4.;
@@ -27,20 +28,28 @@ float bar(float i) {
   return m < .5 ? q.x : m < 1.5 ? q.y : m < 2.5 ? q.z : q.w;
 }
 void main() {
+#ifdef SNOW
+  // Interior: afuera cambia la hora del día y adentro la luz sigue cálida.
+  vec3 m = texture2D(mask, v).rgb;
+  vec3 o = texture2D(img, v).rgb * mix(mix(vec3(1., .96, .90), tint, .5), tint, m.r);
+#else
   // Agua: olas más chicas y juntas a lo lejos, más grandes cerca.
-  float near = clamp((v.y - .42) / .58, 0., 1.);
+  float near = clamp((v.y - hor) / (1. - hor), 0., 1.);
   float f = 1. / (near + .16);
-  float a = sin(v.y * 95. * f + t * 1.5 + sin(v.x * 14. + t * .5) * 1.6);
+  float a = sin(v.y * 95. * f + t * 1.5 + sin(v.x * 14. + t * .5) * 1.6 + sin(v.x * 37. - t * .7) * 1.1);
   float c = sin(v.y * 160. * f - t * 1.1 + v.x * 34.);
   vec2 d = vec2(a * .6 + c * .4, c * .5) * vec2(.0016 + .0050 * near, .0014 + .0045 * near);
-  // Con la máscara en origen y destino, ni la góndola ni los edificios se deforman.
+  // Con la máscara en origen y destino, lo que no es agua no se deforma.
   float w = texture2D(mask, v).r;
   w *= smoothstep(.6, 1., texture2D(mask, v + d).r);
   vec2 uv = v + d * w;
   vec3 m = texture2D(mask, uv).rgb;
   vec3 s = texture2D(img, uv).rgb;
-  float glint = 1. + w * a * c * .22;
+  // El brillo va por manchas, para que no se vean renglones parejos.
+  float patches = .5 + .5 * sin(v.x * 23. + t * .6 + sin(v.y * 31. * f) * 2.);
+  float glint = 1. + w * a * c * patches * (.06 + .14 * near);
   vec3 o = s * tint * glint * (1. - m.g) + s * m.g * lamp * glint;
+#endif
   o += vec3(1., .62, .28) * m.b * (lamp - .75) * .55;
   // Espectro: barras finas con un brillo suave detrás.
   float x = (v.x - .04) / .92 * ${BARS}.;
@@ -53,62 +62,154 @@ void main() {
   gl_FragColor = vec4(o, 1.);
 }`;
 
-// Un recorrido por canción: atardecer, noche cerrada, luna y amanecer.
-const LIGHT = [
-  [0, [1, 1, 1], 1],
-  [.18, [.92, .74, .82], 1.08],
-  [.38, [.36, .42, .74], 1.2],
-  [.62, [.46, .60, .92], 1.12],
-  [.82, [.80, .70, .86], 1.05],
-  [1, [1.12, .98, .90], .95],
-];
-export function lightAt(p) {
+// Hojas, pétalos y copos: un punto por cada uno, con la caída resuelta en la placa.
+const FALL_VERT = `attribute float n;
+uniform float t, width;
+varying vec4 k;  // ángulo, giro de canto, color, brillo
+varying vec2 at;
+float h(float x) { return fract(sin(x * 12.9898) * 43758.5453); }
+void main() {
+#ifdef SNOW
+  float speed = .035 + .05 * h(n + .3), q = t * speed + h(n);
+  float turn = floor(q), y = fract(q) * 1.04 - .02;
+  float x = h(n * 1.7 + turn) + sin(t * .5 + n) * .012;
+  gl_PointSize = width * (.0028 + .0052 * h(n + .3));
+  k = vec4(0., 1., 0., .5 + .4 * h(n + .7));
+#else
+  float speed = .045 + .035 * h(n + .3), q = t * speed + h(n);
+  float turn = floor(q), y = fract(q) * 1.12 - .06;
+  float x = h(n * 1.7 + turn) * 1.05 - .15 + y * .16 + sin(t * .9 + n * 2.) * .022;
+  gl_PointSize = width * (.018 + .012 * h(n + .5));
+  k = vec4(t * (h(n + .9) - .5) * 1.6 + n, .35 + .65 * abs(sin(t * .8 + n)), step(.55, h(n + .2)), 1.);
+#endif
+  at = vec2(x, y);
+  gl_Position = vec4(x * 2. - 1., 1. - y * 2., 0., 1.);
+}`;
+
+const FALL_FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec4 k;
+varying vec2 at;
+uniform sampler2D mask;
+uniform vec3 tint;
+uniform float width;
+void main() {
+  vec2 p = gl_PointCoord - .5;
+#ifdef SNOW
+  // Los copos solo se ven a través de los vidrios.
+  vec2 v = vec2(gl_FragCoord.x / width, 1. - gl_FragCoord.y / (width * .5625));
+  float a = smoothstep(.5, .15, length(p)) * k.w * texture2D(mask, v).r;
+  gl_FragColor = vec4(mix(vec3(1.), tint, .5), a);
+#else
+  float c = cos(k.x), s = sin(k.x);
+  p = vec2(c * p.x - s * p.y, s * p.x + c * p.y);
+  p.y /= k.y;
+  float r = 1. - 4. * p.x * p.x, e = abs(p.y);
+  // Hoja: dos puntas y nervadura. Pétalo: más redondo, con la base clara.
+  float leaf = .25 * r, petal = .40 * sqrt(max(r, 0.)) * (.75 + .5 * p.x);
+  float a = smoothstep(0., .07, mix(leaf, petal, k.z) - e);
+  vec3 gold = mix(vec3(.50, .36, .12), vec3(.90, .68, .28), smoothstep(0., .05, e) * (.75 + p.y));
+  vec3 pink = mix(vec3(1., .86, .84), vec3(.93, .58, .62), p.x + .5);
+  gl_FragColor = vec4(mix(gold, pink, k.z) * mix(vec3(1.), tint, .8), a);
+#endif
+}`;
+
+// Luz en un punto de la canción (0 a 1). Cada paso: [momento, [r, g, b], brillo de las luces].
+export function lightAt(light, p) {
   p = Math.min(1, Math.max(0, p));
-  const i = Math.max(1, LIGHT.findIndex(k => k[0] >= p));
-  const [p0, a, la] = LIGHT[i - 1], [p1, z, lz] = LIGHT[i];
+  const i = Math.max(1, light.findIndex(k => k[0] >= p));
+  const [p0, a, la] = light[i - 1], [p1, z, lz] = light[i];
   const k = (p - p0) / (p1 - p0), mix = (x, y) => x + (y - x) * k;
   return { tint: a.map((x, j) => mix(x, z[j])), lamp: mix(la, lz) };
 }
 
 const loadImage = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
-// Devuelve { draw, destroy }, o null si no hay WebGL (queda la imagen fija).
-export async function createScene(canvas, imageSrc, maskSrc) {
+// Devuelve { show, draw, destroy }, o null si no hay WebGL (queda la imagen fija).
+export function createStage(canvas) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
   if (!gl) return null;
-  const pics = await Promise.all([loadImage(imageSrc), loadImage(maskSrc)]);
-  const prog = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s);
+
+  const programs = {};
+  function program(name, vert, frag, define) {
+    const key = name + define;
+    if (programs[key]) return programs[key];
+    const prog = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, vert], [gl.FRAGMENT_SHADER, frag]]) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, define + src); gl.compileShader(s); gl.attachShader(prog, s);
+    }
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || "WebGL");
+    const u = {};
+    for (let i = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i--) {
+      const n = gl.getActiveUniform(prog, i).name.replace("[0]", "");
+      u[n] = gl.getUniformLocation(prog, n);
+    }
+    gl.useProgram(prog);
+    if (u.img) gl.uniform1i(u.img, 0);
+    if (u.mask) gl.uniform1i(u.mask, 1);
+    return programs[key] = { prog, u };
   }
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-  gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 2, 0, 0, 2]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, "p");
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  pics.forEach((pic, i) => {
+  const buffer = data => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); return b; };
+  const quad = buffer([0, 0, 2, 0, 0, 2]), seeds = buffer(Array.from({ length: 256 }, (_, i) => i + 1));
+  gl.enableVertexAttribArray(0); // los dos programas tienen un solo atributo
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  const textures = [0, 1].map(i => {
+    const x = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0 + i);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.bindTexture(gl.TEXTURE_2D, x);
     for (const [k, val] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, val);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pic);
+    return x;
   });
-  const u = n => gl.getUniformLocation(prog, n);
-  gl.uniform1i(u("img"), 0); gl.uniform1i(u("mask"), 1);
-  const U = { tint: u("tint"), t: u("t"), lamp: u("lamp"), b: u("b") };
+
+  let scene = null, wanted = null;
   return {
-    draw({ time, progress, bass, bars }) {
-      const l = lightAt(progress);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform3fv(U.tint, l.tint);
-      gl.uniform1f(U.lamp, l.lamp + bass * .5);
-      gl.uniform1f(U.t, time);
-      gl.uniform4fv(U.b, bars);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    get ready() { return !!scene; },
+    // Pone una escena. Si se pide otra antes de que cargue, gana la última.
+    async show(next, dir) {
+      if (wanted === next) return;
+      wanted = next;
+      const pics = await Promise.all([loadImage(dir + next.image), loadImage(dir + next.mask)]);
+      if (wanted !== next) return;
+      const define = next.effect === "snow" ? "#define SNOW\n" : "";
+      const count = Math.min(256, next.snow || next.leaves || 0);
+      const back = program("back", VERT, FRAG, define), fall = count ? program("fall", FALL_VERT, FALL_FRAG, define) : null;
+      pics.forEach((pic, i) => {
+        gl.activeTexture(gl.TEXTURE0 + i);
+        gl.bindTexture(gl.TEXTURE_2D, textures[i]);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pic);
+      });
+      scene = { ...next, back, fall, count };
     },
-    destroy() { gl.getExtension("WEBGL_lose_context")?.loseContext(); },
+    draw({ time, progress, bass, bars }) {
+      if (!scene) return;
+      const { back, fall, count } = scene, l = lightAt(scene.light, progress);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(back.prog);
+      gl.uniform3fv(back.u.tint, l.tint);
+      gl.uniform1f(back.u.lamp, l.lamp + bass * .5);
+      gl.uniform1f(back.u.t, time);
+      gl.uniform1f(back.u.hor, scene.horizon || 0);
+      gl.uniform4fv(back.u.b, bars);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!fall) return;
+      gl.useProgram(fall.prog);
+      gl.uniform3fv(fall.u.tint, l.tint);
+      gl.uniform1f(fall.u.t, time);
+      gl.uniform1f(fall.u.width, canvas.width);
+      gl.bindBuffer(gl.ARRAY_BUFFER, seeds);
+      gl.vertexAttribPointer(0, 1, gl.FLOAT, false, 0, 0);
+      gl.enable(gl.BLEND);
+      gl.drawArrays(gl.POINTS, 0, count);
+      gl.disable(gl.BLEND);
+    },
+    destroy() { wanted = scene = null; gl.getExtension("WEBGL_lose_context")?.loseContext(); },
   };
 }

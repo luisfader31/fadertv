@@ -2,6 +2,9 @@
  "id": "maschera",
  "title": "Maschera di Venezia",
  "author": "Roberto Fader",
+ "discs": [
+  "Maschera di Venezia"
+ ],
  "tracks": [
   {
    "title": "Maschera di Venezia",
@@ -112,6 +115,11 @@
    "title": "Dell'amore parliamo dopo",
    "seconds": 166,
    "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/22-dell-amore-parliamo-dopo.mp3"
+  },
+  {
+   "title": "Lume blu",
+   "seconds": 190,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/23-lume-blu.mp3"
   }
  ]
 }

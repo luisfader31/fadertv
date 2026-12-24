@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Trae un disco del portal luisfadermusica (data.js) a albums/<carpeta>/album.json.
+// Trae los discos de un mundo del portal luisfadermusica (data.js) a albums/<carpeta>/album.json.
 // Los MP3 no se copian: se reproducen desde el sitio donde ya están.
 //
-//   node tools/import-album.mjs maschera
+//   node tools/import-album.mjs maschera     (o volny, onde…)
 //
 // Volvé a correrlo cuando el disco sume canciones.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -26,12 +26,14 @@ const world = worlds.find(w => w.id === id);
 if (!world) { console.error(`No existe el mundo «${id}» en data.js`); process.exit(1); }
 
 const seconds = d => d.split(":").reduce((a, x) => a * 60 + +x, 0);
-const tracks = world.discs.flatMap(d => d.tracks).map(t => ({
+const tracks = world.discs.flatMap((d, disc) => d.tracks.map(t => ({
   title: t.t + (t.o ? ` (${t.o})` : ""),
   seconds: seconds(t.d),
   src: new URL(t.src, SITE).href,
-}));
+  ...(disc && { disc }), // posición en «discs»; sin el campo, es el primero
+})));
+const discs = world.discs.map(d => d.name[world.lang] || d.name.es);
 const dir = new URL(`../albums/${id}/`, import.meta.url);
 mkdirSync(dir, { recursive: true });
-writeFileSync(new URL("album.json", dir), JSON.stringify({ id, title: world.title, author: world.author, tracks }, null, 1) + "\n");
+writeFileSync(new URL("album.json", dir), JSON.stringify({ id, title: world.title, author: world.author, discs, tracks }, null, 1) + "\n");
 console.log(`${world.title}: ${tracks.length} canciones, ${Math.round(tracks.reduce((a, t) => a + t.seconds, 0) / 60)} min.`);

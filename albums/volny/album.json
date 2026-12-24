@@ -1,0 +1,493 @@
+{
+ "id": "volny",
+ "title": "Волны любви",
+ "author": "Роберт Фадер",
+ "discs": [
+  "Волны любви",
+  "Крепость в полумраке",
+  "Город без улыбок",
+  "Нарисованный мир",
+  "В четыре руки",
+  "Паутина разочарования",
+  "Встреча с самой собой"
+ ],
+ "tracks": [
+  {
+   "title": "Глубина любви",
+   "seconds": 185,
+   "src": "https://luisfader.github.io/volny/audio/15-glubina-lyubvi.mp3"
+  },
+  {
+   "title": "Дождь",
+   "seconds": 176,
+   "src": "https://luisfader.github.io/volny/audio/13-dozhd.mp3"
+  },
+  {
+   "title": "Волны любви",
+   "seconds": 154,
+   "src": "https://luisfader.github.io/volny/audio/05-volny-lyubvi.mp3"
+  },
+  {
+   "title": "Судьба",
+   "seconds": 183,
+   "src": "https://luisfader.github.io/volny/audio/06-sudba.mp3"
+  },
+  {
+   "title": "Misterio en tus lágrimas",
+   "seconds": 189,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-lyubvi/misterio-en-tus-lagrimas.mp3"
+  },
+  {
+   "title": "Noche profunda",
+   "seconds": 265,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-lyubvi/noche-profunda.mp3"
+  },
+  {
+   "title": "Abrazos de cristal",
+   "seconds": 170,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-lyubvi/abrazos-de-cristal.mp3"
+  },
+  {
+   "title": "Шарф вместо шпаги",
+   "seconds": 178,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-lyubvi/sharf-vmesto-shpagi.mp3"
+  },
+  {
+   "title": "Ложки не звенят",
+   "seconds": 186,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-lyubvi/lozhki-ne-zvenyat.mp3"
+  },
+  {
+   "title": "Вердеград",
+   "seconds": 218,
+   "src": "https://luisfader.github.io/volny/audio/01-verdegrad.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Зелёная тайна",
+   "seconds": 146,
+   "src": "https://luisfader.github.io/volny/audio/02-zelyonaya-tajna.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Крепость в полумраке",
+   "seconds": 177,
+   "src": "https://luisfader.github.io/volny/audio/03-krepost-v-polumrake.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Таинственный полумрак",
+   "seconds": 178,
+   "src": "https://luisfader.github.io/volny/audio/04-tainstvennyj-polumrak.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Волны любви",
+   "seconds": 215,
+   "src": "https://luisfader.github.io/volny/audio/19-volny-lyubvi-pesnya.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Прикосновение истины",
+   "seconds": 187,
+   "src": "https://luisfader.github.io/volny/audio/07-prikosnovenie-istiny.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Танцуй со мной под луной",
+   "seconds": 259,
+   "src": "https://luisfader.github.io/volny/audio/08-tancuj-so-mnoj.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Гимн Вердеграда",
+   "seconds": 188,
+   "src": "https://luisfader.github.io/volny/audio/09-gimn-verdegrada.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Слышишь меня?",
+   "seconds": 282,
+   "src": "https://luisfader.github.io/volny/audio/10-slyshish-menya.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Помнишь?",
+   "seconds": 210,
+   "src": "https://luisfader.github.io/volny/audio/11-pomnish.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Тетрадь",
+   "seconds": 243,
+   "src": "https://luisfader.github.io/volny/audio/18-tetrad.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Моя Вселенная",
+   "seconds": 140,
+   "src": "https://luisfader.github.io/volny/audio/12-moya-vselennaya.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Это не прощание",
+   "seconds": 258,
+   "src": "https://luisfader.github.io/volny/audio/20-eto-ne-proshchanie.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Тайный дождь",
+   "seconds": 163,
+   "src": "https://luisfader.github.io/volny/audio/14-tajnyj-dozhd.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Волны остались",
+   "seconds": 273,
+   "src": "https://luisfader.github.io/volny/audio/16-volny-ostalis.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Двое из электрички",
+   "seconds": 215,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-krepost-v-polumrake/21-dvoe-iz-elektrichki.mp3",
+   "disc": 1
+  },
+  {
+   "title": "Однажды мы поедем к морю",
+   "seconds": 205,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/09-odnazhdy-my-poedem-k-moryu.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Город без улыбок",
+   "seconds": 151,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/03-gorod-bez-ulybok.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Улыбнись",
+   "seconds": 258,
+   "src": "https://luisfader.github.io/podcasts/novels/volny-lyubvi-gorod-bez-ulybok/music/02-ulybnis.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Три ноты",
+   "seconds": 227,
+   "src": "https://luisfader.github.io/podcasts/novels/volny-lyubvi-gorod-bez-ulybok/music/01-tri-noty.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Русалка в обелиске",
+   "seconds": 209,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/04-rusalka-v-obeliske.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Улыбаюсь без страха",
+   "seconds": 167,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/06-ulybayus-bez-strakha.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Я твоя",
+   "seconds": 257,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/08-ya-tvoya.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Подарок",
+   "seconds": 165,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/07-podarok.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Доброе утро, Синея",
+   "seconds": 201,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/05-dobroe-utro-sineya.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Звон без колоколов",
+   "seconds": 208,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/10-zvon-bez-kolokolov.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Золотая нить",
+   "seconds": 229,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/11-zolotaya-nit.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Столько любви",
+   "seconds": 238,
+   "src": "https://luisfader.github.io/volny/audio/17-stolko-lyubvi.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Немного — это много",
+   "seconds": 161,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/12-nemnogo-eto-mnogo.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Два шарика лаванды",
+   "seconds": 137,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/13-dva-sharika-lavandy.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Мост на последней странице",
+   "seconds": 200,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/14-most-na-poslednej-stranitse.mp3",
+   "disc": 2
+  },
+  {
+   "title": "Нарисованный мир",
+   "seconds": 226,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/01-narisovannyj-mir.mp3",
+   "disc": 3
+  },
+  {
+   "title": "Одиночество — гость",
+   "seconds": 254,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/02-odinochestvo-gost.mp3",
+   "disc": 3
+  },
+  {
+   "title": "Нарисованные миражи",
+   "seconds": 217,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/03-narisovannye-mirazhi.mp3",
+   "disc": 3
+  },
+  {
+   "title": "Миражи",
+   "seconds": 178,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/04-mirazhi.mp3",
+   "disc": 3
+  },
+  {
+   "title": "Каменный сон",
+   "seconds": 267,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/05-kamennyj-son.mp3",
+   "disc": 3
+  },
+  {
+   "title": "Дорисуй",
+   "seconds": 175,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/06-dorisuj.mp3",
+   "disc": 3
+  },
+  {
+   "title": "Скажите ей",
+   "seconds": 251,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/07-skazhite-ej.mp3",
+   "disc": 3
+  },
+  {
+   "title": "Беги",
+   "seconds": 203,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/08-begi.mp3",
+   "disc": 3
+  },
+  {
+   "title": "Бури сердца",
+   "seconds": 169,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/09-buri-serdca.mp3",
+   "disc": 3
+  },
+  {
+   "title": "Чашка с незабудками",
+   "seconds": 177,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/10-chashka-s-nezabudkami.mp3",
+   "disc": 3
+  },
+  {
+   "title": "Имя для звезды",
+   "seconds": 162,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/11-imya-dlya-zvezdy.mp3",
+   "disc": 3
+  },
+  {
+   "title": "Рисунок под дождём",
+   "seconds": 204,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/12-risunok-pod-dozhdyom.mp3",
+   "disc": 3
+  },
+  {
+   "title": "В четыре руки",
+   "seconds": 213,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/01-v-chetyre-ruki.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Одно сердце",
+   "seconds": 199,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/02-odno-serdce.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Маска сладкого обмана",
+   "seconds": 187,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/03-maska-sladkogo-obmana.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Весна после вьюги",
+   "seconds": 192,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/04-vesna-posle-vyugi.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Семь огней",
+   "seconds": 191,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/05-sem-ognej.mp3",
+   "disc": 4
+  },
+  {
+   "title": "В четыре руки (фортепиано)",
+   "seconds": 161,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/06-v-chetyre-ruki-fortepiano.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Боль и любовь во мне",
+   "seconds": 204,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/07-bol-i-lyubov-vo-mne.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Боль и любовь во мне (фортепиано)",
+   "seconds": 163,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/08-bol-i-lyubov-vo-mne-fortepiano.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Наши мгновения",
+   "seconds": 165,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/09-nashi-mgnoveniya-final.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Тайна твоих нот",
+   "seconds": 224,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/10-tajna-tvoih-not.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Одна строка",
+   "seconds": 262,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/11-odna-stroka.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Перламутровая пуговица",
+   "seconds": 170,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/12-perlamutrovaya-pugovitsa.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Я сказала «никто»",
+   "seconds": 184,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/13-ya-skazala-nikto.mp3",
+   "disc": 4
+  },
+  {
+   "title": "Паутина разочарования",
+   "seconds": 259,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/01-pautina-razocharovaniya.mp3",
+   "disc": 5
+  },
+  {
+   "title": "Зов",
+   "seconds": 154,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/02-zov.mp3",
+   "disc": 5
+  },
+  {
+   "title": "Я стану утром",
+   "seconds": 227,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/03-ya-stanu-utrom.mp3",
+   "disc": 5
+  },
+  {
+   "title": "Львы на холмах",
+   "seconds": 153,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/04-lvy-na-holmah.mp3",
+   "disc": 5
+  },
+  {
+   "title": "За что я люблю тебя",
+   "seconds": 180,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/05-za-chto-ya-lyublyu-tebya.mp3",
+   "disc": 5
+  },
+  {
+   "title": "В тебе целая вселенная",
+   "seconds": 208,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/06-v-tebe-celaya-vselennaya.mp3",
+   "disc": 5
+  },
+  {
+   "title": "Ты — моя волна",
+   "seconds": 162,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/07-ty-moya-volna.mp3",
+   "disc": 5
+  },
+  {
+   "title": "Волны над Синеей",
+   "seconds": 206,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/08-volny-nad-sineej.mp3",
+   "disc": 5
+  },
+  {
+   "title": "Четвёртая нить",
+   "seconds": 146,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/09-chetvyortaya-nit.mp3",
+   "disc": 5
+  },
+  {
+   "title": "Шесть двадцать",
+   "seconds": 210,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-novye-pesni/shest-dvadtsat.mp3",
+   "disc": 6
+  },
+  {
+   "title": "Расстроенный рояль",
+   "seconds": 192,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-novye-pesni/rasstroennyj-royal.mp3",
+   "disc": 6
+  },
+  {
+   "title": "Витрина без меня",
+   "seconds": 170,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-novye-pesni/vitrina-bez-menya.mp3",
+   "disc": 6
+  },
+  {
+   "title": "Стена, которая поёт",
+   "seconds": 202,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-novye-pesni/stena-kotoraya-poyot.mp3",
+   "disc": 6
+  },
+  {
+   "title": "Тишина на двоих",
+   "seconds": 197,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/10-tishina-na-dvoih.mp3",
+   "disc": 6
+  },
+  {
+   "title": "Третий этаж",
+   "seconds": 185,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/11-tretij-etazh.mp3",
+   "disc": 6
+  },
+  {
+   "title": "Ваниль и железо",
+   "seconds": 188,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-labirint-zabveniya/01-vanil-i-zhelezo.mp3",
+   "disc": 6
+  }
+ ]
+}

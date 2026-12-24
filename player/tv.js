@@ -171,8 +171,10 @@ async function playAlbum(id) {
     await openAlbum({ dir: `albums/${id}/`, screen: $(".screen"), panel: $("#albumPanel"), onClose: leave });
   } catch { leave(); }
 }
-$("#albumOpen").addEventListener("click", () => playAlbum("maschera"));
-if (location.hash === "#maschera") playAlbum("maschera"); // enlace directo al disco
+for (const b of document.querySelectorAll("[data-album]")) {
+  b.addEventListener("click", () => playAlbum(b.dataset.album));
+  if (location.hash === "#" + b.dataset.album) playAlbum(b.dataset.album); // enlace directo al disco
+}
 
 setInterval(tick, 1000);
 tick();

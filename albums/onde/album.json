@@ -1,0 +1,110 @@
+{
+ "id": "onde",
+ "title": "Onde d'amore",
+ "author": "Roberto Fader",
+ "discs": [
+  "Onde d'amore"
+ ],
+ "tracks": [
+  {
+   "title": "Ciao, amore",
+   "seconds": 255,
+   "src": "https://luisfader.github.io/ondedamore/audio/01-ciao-amore.mp3"
+  },
+  {
+   "title": "Cade la pioggia",
+   "seconds": 208,
+   "src": "https://luisfader.github.io/ondedamore/audio/02-cade-la-pioggia.mp3"
+  },
+  {
+   "title": "Il tocco della verità",
+   "seconds": 187,
+   "src": "https://luisfader.github.io/ondedamore/audio/03-il-tocco-della-verita.mp3"
+  },
+  {
+   "title": "Verdegrado",
+   "seconds": 218,
+   "src": "https://luisfader.github.io/ondedamore/audio/04-verdegrado.mp3"
+  },
+  {
+   "title": "Il destino",
+   "seconds": 197,
+   "src": "https://luisfader.github.io/ondedamore/audio/05-il-destino.mp3"
+  },
+  {
+   "title": "Onde d'amore (tema)",
+   "seconds": 154,
+   "src": "https://luisfader.github.io/ondedamore/audio/06-onde-d-amore-tema.mp3"
+  },
+  {
+   "title": "Il segreto verde",
+   "seconds": 146,
+   "src": "https://luisfader.github.io/ondedamore/audio/07-il-segreto-verde.mp3"
+  },
+  {
+   "title": "La vita è bella con te",
+   "seconds": 233,
+   "src": "https://luisfader.github.io/ondedamore/audio/08-la-vita-e-bella-con-te.mp3"
+  },
+  {
+   "title": "La fortezza nella penombra",
+   "seconds": 177,
+   "src": "https://luisfader.github.io/ondedamore/audio/09-la-fortezza-nella-penombra.mp3"
+  },
+  {
+   "title": "Penombra misteriosa",
+   "seconds": 178,
+   "src": "https://luisfader.github.io/ondedamore/audio/10-penombra-misteriosa.mp3"
+  },
+  {
+   "title": "Inno di Verdegrado",
+   "seconds": 188,
+   "src": "https://luisfader.github.io/ondedamore/audio/11-inno-di-verdegrado.mp3"
+  },
+  {
+   "title": "Balla con me sotto la Luna",
+   "seconds": 211,
+   "src": "https://luisfader.github.io/ondedamore/audio/12-balla-con-me-sotto-la-luna.mp3"
+  },
+  {
+   "title": "Controcorrente",
+   "seconds": 168,
+   "src": "https://luisfader.github.io/ondedamore/audio/13-controcorrente.mp3"
+  },
+  {
+   "title": "Mi senti?",
+   "seconds": 277,
+   "src": "https://luisfader.github.io/ondedamore/audio/14-mi-senti.mp3"
+  },
+  {
+   "title": "Ti ricordi?",
+   "seconds": 206,
+   "src": "https://luisfader.github.io/ondedamore/audio/15-ti-ricordi.mp3"
+  },
+  {
+   "title": "Due parole potenti",
+   "seconds": 151,
+   "src": "https://luisfader.github.io/ondedamore/audio/16-due-parole-potenti.mp3"
+  },
+  {
+   "title": "Il quaderno",
+   "seconds": 262,
+   "src": "https://luisfader.github.io/ondedamore/audio/17-il-quaderno.mp3"
+  },
+  {
+   "title": "La pioggia",
+   "seconds": 176,
+   "src": "https://luisfader.github.io/ondedamore/audio/18-la-pioggia.mp3"
+  },
+  {
+   "title": "Pioggia segreta",
+   "seconds": 152,
+   "src": "https://luisfader.github.io/ondedamore/audio/19-pioggia-segreta.mp3"
+  },
+  {
+   "title": "La profondità dell'amore",
+   "seconds": 185,
+   "src": "https://luisfader.github.io/ondedamore/audio/20-la-profondita-dell-amore.mp3"
+  }
+ ]
+}
