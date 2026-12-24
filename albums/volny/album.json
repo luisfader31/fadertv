@@ -637,7 +637,8 @@
    "seconds": 179,
    "src": "https://luisfader.github.io/luisfadermusica/audio/volny-novye-pesni/menya.mp3",
    "mood": "E",
-   "disc": 6
+   "disc": 6,
+   "subs": true
   }
  ]
 }
