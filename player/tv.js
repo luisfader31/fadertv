@@ -27,6 +27,7 @@ setInterval(async () => { try { G = await getJSON("schedule.json"); } catch {} }
 
 // ── Reproductor de YouTube ──────────────────────────────────────────────────
 let yt, ready = false, cur = null, broken = null;
+let album = false; // hay un disco puesto en lugar del vivo
 window.onYouTubeIframeAPIReady = () => {
   yt = new YT.Player("yt", {
     width: "100%", height: "100%",
@@ -125,7 +126,7 @@ function tick() {
   if (!G) return;
   const L = locate(G, now());
   render(L);
-  if (!ready) return;
+  if (!ready || album) return;
   const item = lib(L.id);
   if (cur?.key !== L.key) {
     cur = L;
@@ -150,5 +151,28 @@ function tick() {
     else if (st === YT.PlayerState.ENDED) showIdent(nextTitle(L));
   }
 }
+
+// ── Discos ──────────────────────────────────────────────────────────────────
+// Un disco reemplaza al vivo en la pantalla: YouTube se detiene del todo mientras
+// suena, y al cerrarlo se vuelve al vivo en el segundo que corresponde.
+async function playAlbum(id) {
+  if (album) return;
+  album = true;
+  if (ready) yt.stopVideo();
+  document.body.classList.add("on-album");
+  const leave = () => {
+    album = false; cur = null;
+    document.body.classList.remove("on-album");
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    tick();
+  };
+  try {
+    const { openAlbum } = await import("./album.js");
+    await openAlbum({ dir: `albums/${id}/`, screen: $(".screen"), panel: $("#albumPanel"), onClose: leave });
+  } catch { leave(); }
+}
+$("#albumOpen").addEventListener("click", () => playAlbum("maschera"));
+if (location.hash === "#maschera") playAlbum("maschera"); // enlace directo al disco
+
 setInterval(tick, 1000);
 tick();

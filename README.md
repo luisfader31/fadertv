@@ -27,6 +27,21 @@ Para sumar o sacar un video a mano, en `catalog/videos.json`:
 node tools/build-schedule.mjs
 ```
 
+## Discos en pantalla
+
+El botón «Escuchar» pone un disco en lugar del vivo; también se entra directo con `https://luisfader31.github.io/fadertv/#maschera`. Al tocar «Volver al vivo», el canal retoma en el segundo que corresponde.
+
+- `albums/maschera/`: lista de canciones (`album.json`), imagen (`escena.webp`), tapa y máscara (`mascara.webp`: rojo = agua que se mueve, verde = luces, azul = halo).
+- `player/album.js`: audio y controles. `player/scene.js`: agua, luz y espectro.
+- Los MP3 no están en este repo: se reproducen desde donde los publica [luisfadermusica](https://github.com/luisfader/luisfadermusica).
+- Para gastar poco: se dibuja a 24 cuadros por segundo y a 1280 px como máximo, nada se dibuja en pausa o con la pestaña oculta, YouTube se detiene mientras suena el disco, y el código, los audios y la escena se cargan recién al tocar «Escuchar».
+
+Si el disco suma canciones:
+
+```sh
+node tools/import-album.mjs maschera
+```
+
 ## Cuando subís videos nuevos a YouTube
 
 ```sh
