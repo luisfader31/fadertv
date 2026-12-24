@@ -8,6 +8,13 @@
 .album-card small { color: var(--muted); }
 .album-view { position: absolute; inset: 0; background: #0b0b1c center / cover; }
 .album-view canvas { display: block; width: 100%; height: 100%; }
+/* Subtítulos: por encima de las barras del espectro. */
+.album-sub {
+  position: absolute; left: 50%; bottom: 25%; transform: translateX(-50%); width: max-content; max-width: 88%; margin: 0;
+  padding: .3em .8em; border-radius: .4em; background: rgba(8, 8, 12, .72); color: #fff; pointer-events: none;
+  font-weight: 600; font-size: clamp(.95rem, 3.1cqw, 2rem); line-height: 1.3; text-align: center; text-wrap: balance;
+}
+.album-sub[hidden] { display: none; }
 /* Con un disco puesto se esconde lo que es del vivo. */
 .on-album .now, .on-album .album-cards, .on-album .sound, .on-album .lower, .on-album .ident { display: none; }
 .on-album .live-tag { visibility: hidden; }
@@ -19,10 +26,14 @@
 .album-title { font-weight: 800; font-size: clamp(1.5rem, 3.2vw, 2.4rem); line-height: 1.1; margin: 10px 0 14px; text-wrap: balance; }
 .album-seek { display: block; width: 100%; height: 24px; margin: 0; accent-color: var(--red); cursor: pointer; }
 .album-row { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
-.album-ctl { display: flex; gap: 8px; margin: 14px 0 18px; }
+.album-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
 .album-btn { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font: 600 .92rem/1 var(--body); cursor: pointer; white-space: nowrap; }
 .album-btn:hover { border-color: currentColor; }
 .album-btn.album-main { background: var(--ink); color: var(--bg); min-width: 128px; }
+.album-cc { margin-left: auto; }
+.album-cc[aria-pressed="true"]::before { content: "✓ "; }
+.album-cc:disabled { opacity: .5; cursor: default; }
+.album-cc:disabled:hover { border-color: var(--line); }
 .album-card .album-btn.album-main { width: 100%; }
 .album-btn:focus-visible, .album-list button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 .album-list ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 20px; }

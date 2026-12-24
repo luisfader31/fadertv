@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { lightAt, boltAt, pickScenes, BOLT_EVERY } from "../player/scene.js";
 
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
@@ -20,6 +20,24 @@ for (const id of ids) {
       assert.ok(A.discs[t.disc || 0], t.title);
     }
     assert.equal(new Set(A.tracks.map(t => t.src)).size, A.tracks.length);
+  });
+
+  test(`${id}: los subtítulos están en orden y dentro de la canción`, () => {
+    assert.match(A.lang, /^(ru|it)$/);
+    const dir = new URL(`../albums/${id}/subs/`, import.meta.url);
+    const marked = A.tracks.filter(t => t.subs).map(t => t.src.split("/").pop().replace(/\.mp3$/, ".json"));
+    assert.deepEqual(marked.sort(), readdirSync(dir).sort());
+    for (const f of marked) {
+      let end = 0;
+      const lines = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
+      const { seconds } = A.tracks.find(t => t.src.endsWith("/" + f.replace(/\.json$/, ".mp3")));
+      assert.ok(lines.length > 5, f);
+      for (const [from, to, text] of lines) {
+        assert.ok(from >= end && to > from && text, `${f}: ${text}`);
+        end = to;
+      }
+      assert.ok(end <= seconds + 2, f);
+    }
   });
 
   test(`${id}: están las imágenes y la luz cambia sin saltos`, () => {
