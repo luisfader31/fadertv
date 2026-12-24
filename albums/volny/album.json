@@ -527,7 +527,8 @@
    "seconds": 227,
    "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/03-ya-stanu-utrom.mp3",
    "mood": "E",
-   "disc": 5
+   "disc": 5,
+   "subs": true
   },
   {
    "title": "Львы на холмах",
@@ -550,14 +551,16 @@
    "seconds": 208,
    "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/06-v-tebe-celaya-vselennaya.mp3",
    "mood": "A",
-   "disc": 5
+   "disc": 5,
+   "subs": true
   },
   {
    "title": "Ты — моя волна",
    "seconds": 162,
    "src": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/07-ty-moya-volna.mp3",
    "mood": "F",
-   "disc": 5
+   "disc": 5,
+   "subs": true
   },
   {
    "title": "Волны над Синеей",
@@ -628,6 +631,14 @@
    "seconds": 188,
    "src": "https://luisfader.github.io/luisfadermusica/audio/volny-labirint-zabveniya/01-vanil-i-zhelezo.mp3",
    "mood": "M",
+   "disc": 6,
+   "subs": true
+  },
+  {
+   "title": "Меня",
+   "seconds": 179,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/volny-novye-pesni/menya.mp3",
+   "mood": "E",
    "disc": 6,
    "subs": true
   }
