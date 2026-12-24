@@ -5,7 +5,7 @@
 //   node tools/import-album.mjs maschera     (o volny, onde…)
 //
 // Volvé a correrlo cuando el disco sume canciones.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 
 const SITE = "https://luisfader.github.io/luisfadermusica/";
 const DATA = "https://raw.githubusercontent.com/luisfader/luisfadermusica/main/data.js";
@@ -25,6 +25,8 @@ const { worlds } = JSON.parse(js.slice(from, js.lastIndexOf("}") + 1));
 const world = worlds.find(w => w.id === id);
 if (!world) { console.error(`No existe el mundo «${id}» en data.js`); process.exit(1); }
 
+const dir = new URL(`../albums/${id}/`, import.meta.url);
+const hasSubs = src => existsSync(new URL("subs/" + src.split("/").pop().replace(/\.mp3$/, ".json"), dir));
 const seconds = d => d.split(":").reduce((a, x) => a * 60 + +x, 0);
 const tracks = world.discs.flatMap((d, disc) => d.tracks.map((t, k) => ({
   title: t.t + (t.o ? ` (${t.o})` : ""),
@@ -32,9 +34,9 @@ const tracks = world.discs.flatMap((d, disc) => d.tracks.map((t, k) => ({
   src: new URL(t.src, SITE).href,
   ...(d.mood?.[k] && { mood: d.mood[k] }), // A amor, L lluvia, F lucha, M misterio, E esperanza
   ...(disc && { disc }), // posición en «discs»; sin el campo, es el primero
+  ...(hasSubs(t.src) && { subs: true }), // los genera tools/sync-lyrics.py
 })));
 const discs = world.discs.map(d => d.name[world.lang] || d.name.es);
-const dir = new URL(`../albums/${id}/`, import.meta.url);
 mkdirSync(dir, { recursive: true });
-writeFileSync(new URL("album.json", dir), JSON.stringify({ id, title: world.title, author: world.author, discs, tracks }, null, 1) + "\n");
+writeFileSync(new URL("album.json", dir), JSON.stringify({ id, title: world.title, author: world.author, lang: world.lang, discs, tracks }, null, 1) + "\n");
 console.log(`${world.title}: ${tracks.length} canciones, ${Math.round(tracks.reduce((a, t) => a + t.seconds, 0) / 60)} min.`);

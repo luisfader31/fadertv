@@ -2,6 +2,7 @@
  "id": "maschera",
  "title": "Maschera di Venezia",
  "author": "Roberto Fader",
+ "lang": "it",
  "discs": [
   "Maschera di Venezia"
  ],
@@ -9,117 +10,151 @@
   {
    "title": "Maschera di Venezia",
    "seconds": 208,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/01-maschera-di-venezia.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/01-maschera-di-venezia.mp3",
+   "mood": "M",
+   "subs": true
   },
   {
    "title": "La donna nelle ombre",
    "seconds": 196,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/02-la-donna-nelle-ombre.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/02-la-donna-nelle-ombre.mp3",
+   "mood": "M"
   },
   {
    "title": "Tra le Acque e il Silenzio",
    "seconds": 203,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/03-tra-le-acque-e-il-silenzio.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/03-tra-le-acque-e-il-silenzio.mp3",
+   "mood": "L",
+   "subs": true
   },
   {
    "title": "Balla con me",
    "seconds": 249,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/04-balla-con-me.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/04-balla-con-me.mp3",
+   "mood": "A"
   },
   {
    "title": "Notte di insonnia",
    "seconds": 146,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/05-notte-di-insonnia.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/05-notte-di-insonnia.mp3",
+   "mood": "M"
   },
   {
    "title": "Baci fantasma",
    "seconds": 215,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/06-baci-fantasma.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/06-baci-fantasma.mp3",
+   "mood": "A",
+   "subs": true
   },
   {
    "title": "Amore lunare",
    "seconds": 162,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/07-amore-lunare.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/07-amore-lunare.mp3",
+   "mood": "A",
+   "subs": true
   },
   {
    "title": "Cuore puro",
    "seconds": 157,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/08-cuore-puro.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/08-cuore-puro.mp3",
+   "mood": "E"
   },
   {
    "title": "Il mate farsa",
    "seconds": 168,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/09-il-mate-farsa.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/09-il-mate-farsa.mp3",
+   "mood": "F"
   },
   {
    "title": "Duecento anni",
    "seconds": 243,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/10-duecento-anni.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/10-duecento-anni.mp3",
+   "mood": "A"
   },
   {
    "title": "Amare a duecento anni",
    "seconds": 219,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/11-amare-a-duecento-anni.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/11-amare-a-duecento-anni.mp3",
+   "mood": "A"
   },
   {
    "title": "Sono il passato",
    "seconds": 190,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/12-sono-il-passato.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/12-sono-il-passato.mp3",
+   "mood": "L"
   },
   {
    "title": "Chi sono io",
    "seconds": 207,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/13-chi-sono-io.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/13-chi-sono-io.mp3",
+   "mood": "L"
   },
   {
    "title": "Manoscritto d'acqua",
    "seconds": 170,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/14-manoscritto-d-acqua.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/14-manoscritto-d-acqua.mp3",
+   "mood": "E"
   },
   {
    "title": "Maschera di Venezia (versione di Alessio)",
    "seconds": 153,
-   "src": "https://luisfader.github.io/mascheradivenezia/audio/15-maschera-di-venezia-alessio.mp3"
+   "src": "https://luisfader.github.io/mascheradivenezia/audio/15-maschera-di-venezia-alessio.mp3",
+   "mood": "F"
   },
   {
    "title": "I tuoi occhi",
    "seconds": 192,
-   "src": "https://robertfader4-pixel.github.io/radiofader-musica/audio/music/it/i-tuoi-occhi.mp3"
+   "src": "https://robertfader4-pixel.github.io/radiofader-musica/audio/music/it/i-tuoi-occhi.mp3",
+   "mood": "E"
   },
   {
    "title": "Sale e gelsomino",
    "seconds": 176,
-   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/17-sale-e-gelsomino.mp3"
+   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/17-sale-e-gelsomino.mp3",
+   "mood": "A",
+   "subs": true
   },
   {
    "title": "Moretta",
    "seconds": 150,
-   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/18-moretta.mp3"
+   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/18-moretta.mp3",
+   "mood": "M",
+   "subs": true
   },
   {
    "title": "Indovina il mio nome",
    "seconds": 152,
-   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/19-indovina-il-mio-nome.mp3"
+   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/19-indovina-il-mio-nome.mp3",
+   "mood": "A",
+   "subs": true
   },
   {
    "title": "Due metà",
    "seconds": 183,
-   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/20-due-meta.mp3"
+   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/20-due-meta.mp3",
+   "mood": "A",
+   "subs": true
   },
   {
    "title": "Maschera nera",
    "seconds": 204,
-   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/21-maschera-nera.mp3"
+   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/21-maschera-nera.mp3",
+   "mood": "M",
+   "subs": true
   },
   {
    "title": "Dell'amore parliamo dopo",
    "seconds": 166,
-   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/22-dell-amore-parliamo-dopo.mp3"
+   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/22-dell-amore-parliamo-dopo.mp3",
+   "mood": "A",
+   "subs": true
   },
   {
    "title": "Lume blu",
    "seconds": 190,
-   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/23-lume-blu.mp3"
+   "src": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/23-lume-blu.mp3",
+   "mood": "A",
+   "subs": true
   }
  ]
 }

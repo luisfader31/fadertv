@@ -19,7 +19,11 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
   view.className = "album-view";
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
-  view.append(canvas);
+  const caption = document.createElement("p");
+  caption.className = "album-sub";
+  caption.hidden = true;
+  if (album.lang) caption.lang = album.lang;
+  view.append(canvas, caption);
   screen.append(view);
 
   panel.innerHTML = `
@@ -31,6 +35,7 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
       <button type="button" class="album-btn" data-do="prev">Anterior</button>
       <button type="button" class="album-btn album-main" data-do="play">Reproducir</button>
       <button type="button" class="album-btn" data-do="next">Siguiente</button>
+      <button type="button" class="album-btn album-cc" data-do="subs">Subtítulos</button>
     </div>
     <div class="album-list"></div>`;
   const $ = s => panel.querySelector(s);
@@ -94,6 +99,7 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
     if (box && !box.open) lists.forEach(ol => { ol.parentNode.open = ol.parentNode === box; });
     setScene(sceneOf[i]);
     if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: album.author, album: album.title });
+    loadSubs(t);
     showTime();
   }
   function play() {
@@ -109,6 +115,49 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
     $(".album-time").textContent = mmss(audio.currentTime);
     $(".album-total").textContent = mmss(d);
   }
+
+  // ── Subtítulos ───────────────────────────────────────────────────────────
+  // Cada verso es [desde, hasta, texto]. No hay reloj propio: se programa un solo
+  // aviso para el próximo cambio, y solo mientras suena.
+  let lines = null, subsOn = true, subTimer = 0;
+  try { subsOn = localStorage.getItem("fadertv-subs") !== "off"; } catch {}
+  const subsUrl = t => `${dir}subs/${t.src.split("/").pop().replace(/\.mp3$/, ".json")}`;
+
+  async function loadSubs(t) {
+    lines = null;
+    paintSubsButton(); showLine();
+    if (!t.subs || !subsOn) return;
+    try {
+      const r = await fetch(subsUrl(t));
+      if (!r.ok) return;
+      const got = await r.json();
+      if (closed || t !== album.tracks[i]) return; // ya se pasó a otra canción
+      lines = got;
+      showLine();
+    } catch {} // sin subtítulos, la canción suena igual
+  }
+  function showLine() {
+    clearTimeout(subTimer);
+    const at = audio.currentTime, now = subsOn && lines?.find(l => at >= l[0] && at < l[1]);
+    caption.hidden = !now;
+    if (now && caption.textContent !== now[2]) caption.textContent = now[2];
+    if (!subsOn || !lines || closed || audio.paused) return;
+    const next = now ? now[1] : lines.find(l => l[0] > at)?.[0];
+    if (next !== undefined) subTimer = setTimeout(showLine, Math.max(20, (next - at) * 1000 + 10));
+  }
+  function paintSubsButton() {
+    const b = $(".album-cc"), has = !!album.tracks[i].subs;
+    b.disabled = !has;
+    b.textContent = has ? "Subtítulos" : "Sin subtítulos";
+    b.setAttribute("aria-pressed", has && subsOn);
+  }
+  function toggleSubs() {
+    subsOn = !subsOn;
+    try { localStorage.setItem("fadertv-subs", subsOn ? "on" : "off"); } catch {}
+    if (subsOn && !lines) loadSubs(album.tracks[i]);
+    else { paintSubsButton(); showLine(); }
+  }
+  for (const e of ["playing", "pause", "seeked", "waiting"]) audio.addEventListener(e, showLine);
 
   audio.addEventListener("timeupdate", showTime);
   audio.addEventListener("ended", () => go(i + 1));
@@ -179,7 +228,7 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
   // ── Controles ────────────────────────────────────────────────────────────
   function close() {
     closed = true;
-    stop(); fit.disconnect();
+    stop(); fit.disconnect(); clearTimeout(subTimer);
     document.removeEventListener("visibilitychange", onVisible);
     audio.pause(); audio.removeAttribute("src"); audio.load();
     ctx?.close(); stage?.destroy();
@@ -191,7 +240,7 @@ export async function openAlbum({ dir, screen, panel, onClose }) {
     view.remove(); panel.replaceChildren();
     onClose();
   }
-  const actions = { close, prev: () => go(i - 1), next: () => go(i + 1), play: () => audio.paused ? play() : audio.pause() };
+  const actions = { close, prev: () => go(i - 1), next: () => go(i + 1), play: () => audio.paused ? play() : audio.pause(), subs: toggleSubs };
   function onClick(e) {
     const b = e.target.closest("button");
     if (!b) return;
