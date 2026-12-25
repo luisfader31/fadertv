@@ -73,7 +73,8 @@ test("los relámpagos son suaves: nunca más de uno por ciclo ni cambios bruscos
   assert.ok(count <= 40);
 });
 
-test("«I tuoi occhi» tiene su propia escena y las demás siguen con la góndola", () => {
+test("«I tuoi occhi» y «Amore lunare» tienen su propia escena y las demás siguen con la góndola", () => {
   const A = JSON.parse(read("albums/maschera/album.json")), S = JSON.parse(read("albums/maschera/scenes.json"));
-  pickScenes(A.tracks, S).forEach((s, i) => assert.equal(s.image, A.tracks[i].title === "I tuoi occhi" ? "occhi.webp" : "escena.webp"));
+  const own = { "I tuoi occhi": "occhi.webp", "Amore lunare": "luna.webp" };
+  pickScenes(A.tracks, S).forEach((s, i) => assert.equal(s.image, own[A.tracks[i].title] || "escena.webp"));
 });
