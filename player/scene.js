@@ -177,13 +177,16 @@ export function boltAt(time) {
   return [force * (.6 + .4 * r(2)), .5 + .42 * r(3), .1 + .3 * r(4)];
 }
 
-// Qué escena va con cada canción: las que tienen «mood» son para las canciones de ese
-// ánimo y las demás para el resto. Dentro de cada grupo se turnan.
+// Qué escena va con cada canción: la que lleva su archivo en «track», si hay una; si no,
+// las que tienen «mood» son para las canciones de ese ánimo y las demás para el resto.
+// Dentro de cada grupo se turnan.
 export function pickScenes(tracks, scenes) {
-  const turn = {};
-  return tracks.map(({ mood }) => {
-    const own = scenes.filter(s => s.mood && s.mood === mood), key = own.length ? mood : "";
-    const pool = own.length ? own : scenes.filter(s => !s.mood);
+  const turn = {}, shared = scenes.filter(s => !s.track);
+  return tracks.map(({ mood, src }) => {
+    const only = scenes.find(s => s.track && s.track === src?.split("/").pop());
+    if (only) return only;
+    const own = shared.filter(s => s.mood && s.mood === mood), key = own.length ? mood : "";
+    const pool = own.length ? own : shared.filter(s => !s.mood);
     turn[key] = (turn[key] ?? -1) + 1;
     return pool[turn[key] % pool.length];
   });
