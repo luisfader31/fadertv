@@ -1,0 +1,119 @@
+[
+ {
+  "track": [
+   "01-otono-mendocino.mp3",
+   "09-buen-despertar.mp3",
+   "10-nuestra-manana.mp3",
+   "11-amor-y-arte.mp3",
+   "19-ay-mendoza.mp3"
+  ],
+  "image": "mate.webp",
+  "mask": "mate-mascara.webp",
+  "effect": "clouds",
+  "horizon": 0.26,
+  "leaves": 14,
+  "light": [
+   [0, [0.92, 0.94, 1.04], 0.95],
+   [0.3, [1.02, 1, 0.98], 1],
+   [0.6, [1.05, 1.01, 0.94], 1.05],
+   [0.85, [1.05, 0.95, 0.86], 1.1],
+   [1, [1, 0.97, 0.95], 1]
+  ]
+ },
+ {
+  "track": [
+   "02-dia-de-invierno.mp3",
+   "03-amor.mp3"
+  ],
+  "image": "pista.webp",
+  "mask": "pista-mascara.webp",
+  "effect": "snow",
+  "snow": 170,
+  "light": [
+   [0, [1.1, 1.05, 1.05], 1],
+   [0.3, [0.98, 0.94, 1.02], 1.1],
+   [0.6, [0.78, 0.82, 1], 1.25],
+   [0.8, [0.84, 0.88, 1.04], 1.2],
+   [1, [1.05, 1.02, 1.03], 1.05]
+  ]
+ },
+ {
+  "track": [
+   "04-los-andes.mp3",
+   "08-paz.mp3",
+   "17-en-la-cumbre-de-tu-amor.mp3"
+  ],
+  "image": "avion.webp",
+  "mask": "avion-mascara.webp",
+  "effect": "clouds",
+  "horizon": 0.64,
+  "light": [
+   [0, [1, 1, 1], 1],
+   [0.3, [1.05, 0.98, 0.92], 1.08],
+   [0.6, [0.9, 0.82, 0.92], 1.05],
+   [0.8, [0.86, 0.82, 0.98], 1],
+   [1, [1.02, 0.99, 0.98], 1]
+  ]
+ },
+ {
+  "track": [
+   "05-las-zemlianikas.mp3",
+   "12-noche-sin-calma.mp3",
+   "13-soy-feliz-con-vos.mp3",
+   "14-susurros-de-mujer.mp3",
+   "15-aquella-vez.mp3",
+   "22-las-dos-reinas.mp3"
+  ],
+  "image": "plaza.webp",
+  "mask": "plaza-mascara.webp",
+  "effect": "water",
+  "horizon": 0.6,
+  "leaves": 12,
+  "light": [
+   [0, [1.08, 1, 1.02], 1],
+   [0.3, [0.96, 0.94, 1.04], 1.08],
+   [0.6, [0.84, 0.86, 1.06], 1.16],
+   [0.8, [0.92, 0.9, 1.05], 1.12],
+   [1, [1.08, 1.02, 1.02], 1]
+  ]
+ },
+ {
+  "track": [
+   "06-caen-las-hojas.mp3",
+   "16-instantes-de-eternidad.mp3",
+   "20-la-sangre-tiene-un-rio.mp3",
+   "21-zorito-zorito.mp3",
+   "23-corazon-de-hojalata.mp3"
+  ],
+  "image": "zorro.webp",
+  "mask": "zorro-mascara.webp",
+  "effect": "clouds",
+  "horizon": 0.33,
+  "leaves": 24,
+  "light": [
+   [0, [1.04, 1.02, 1], 1],
+   [0.3, [1.04, 0.95, 0.9], 1.08],
+   [0.6, [0.86, 0.76, 0.9], 1.05],
+   [0.8, [0.78, 0.74, 0.98], 1],
+   [1, [1.02, 0.97, 0.97], 1]
+  ]
+ },
+ {
+  "track": [
+   "07-susurros-vespertinos.mp3",
+   "18-al-dia-siguiente.mp3"
+  ],
+  "image": "galeria.webp",
+  "mask": "galeria-mascara.webp",
+  "effect": "clouds",
+  "horizon": 0.32,
+  "leaves": 16,
+  "light": [
+   [0, [1.05, 1.02, 0.98], 1],
+   [0.3, [1.02, 0.93, 0.9], 1.08],
+   [0.6, [0.84, 0.76, 0.92], 1.04],
+   [0.8, [0.76, 0.74, 0.98], 0.98],
+   [1, [1, 0.96, 0.98], 1]
+  ]
+ }
+]
