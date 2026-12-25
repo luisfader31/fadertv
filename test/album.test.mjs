@@ -6,7 +6,7 @@ import { lightAt, boltAt, pickScenes, BOLT_EVERY } from "../player/scene.js";
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const ids = [...read("index.html").matchAll(/data-album="([\w-]+)"/g)].map(m => m[1]);
 
-test("la página ofrece los tres discos", () => assert.deepEqual(ids, ["volny", "onde", "maschera"]));
+test("la página ofrece los cuatro discos", () => assert.deepEqual(ids, ["misterio", "volny", "onde", "maschera"]));
 
 for (const id of ids) {
   const A = JSON.parse(read(`albums/${id}/album.json`)), S = JSON.parse(read(`albums/${id}/scenes.json`));
@@ -23,7 +23,7 @@ for (const id of ids) {
   });
 
   test(`${id}: los subtítulos están en orden y dentro de la canción`, () => {
-    assert.match(A.lang, /^(ru|it)$/);
+    assert.match(A.lang, /^(ru|it|es)$/);
     const dir = new URL(`../albums/${id}/subs/`, import.meta.url);
     const marked = A.tracks.filter(t => t.subs).map(t => t.src.split("/").pop().replace(/\.mp3$/, ".json"));
     assert.deepEqual(marked.sort(), readdirSync(dir).sort());
@@ -59,6 +59,13 @@ test("las canciones misteriosas de Волны любви van con las escenas de 
   assert.ok(A.tracks.some(t => t.mood === "M"));
   A.tracks.forEach((t, i) => assert.equal(got[i].effect === "rain", t.mood === "M", t.title));
   assert.equal(new Set(got).size, S.length); // se usan todas
+});
+
+test("cada canción de El misterio de los Fader tiene su imagen y las seis se usan", () => {
+  const A = JSON.parse(read("albums/misterio/album.json")), S = JSON.parse(read("albums/misterio/scenes.json"));
+  const files = A.tracks.map(t => t.src.split("/").pop());
+  assert.deepEqual(S.flatMap(s => s.track).sort(), files.sort()); // ninguna falta ni se repite
+  assert.equal(new Set(pickScenes(A.tracks, S)).size, 6);
 });
 
 test("los relámpagos son suaves: nunca más de uno por ciclo ni cambios bruscos", () => {

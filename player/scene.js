@@ -1,5 +1,5 @@
 // Escenas de los discos: una imagen fija que cobra vida con WebGL.
-// El agua ondula o cae nieve tras la ventana, bajan hojas y pétalos, la luz cambia a lo
+// El agua ondula, corren las nubes o cae nieve, bajan hojas y pétalos, la luz cambia a lo
 // largo de la canción, los faroles laten con los graves y abajo va el espectro. Todo se
 // calcula en la placa de video, sin video que descargar ni decodificar.
 //
@@ -43,27 +43,35 @@ void main() {
   // Con la máscara en origen y destino, lo que no es agua no se deforma.
   float w = texture2D(mask, v).r;
   w *= smoothstep(.6, 1., texture2D(mask, v + d).r);
-#ifdef RAIN
+#ifdef SKY
   // Arriba del horizonte la máscara es cielo: no ondula, corren las nubes.
   w *= step(hor, v.y);
 #endif
   vec2 uv = v + d * w;
   vec3 m = texture2D(mask, uv).rgb;
   vec3 s = texture2D(img, uv).rgb;
-#ifdef RAIN
+#ifdef SKY
   if (v.y < hor && m.r > 0.) {
     // Dos copias que avanzan desfasadas y se funden: las nubes corren sin saltos.
+#ifdef RAIN
     vec2 wind = vec2(.085, -.012) * (1.15 - v.y);
+#else
+    vec2 wind = vec2(.042, -.004) * (1.15 - v.y); // buen tiempo: la mitad de viento
+#endif
     wind.y += sin(v.x * 9. + t * .12) * .012;
     float p0 = fract(t / 18.), p1 = fract(t / 18. + .5);
     vec2 d0 = wind * (p0 - .5), d1 = wind * (p1 - .5);
     vec3 s0 = texture2D(img, v + d0 * smoothstep(.5, 1., texture2D(mask, v + d0).r) * m.r).rgb;
     vec3 s1 = texture2D(img, v + d1 * smoothstep(.5, 1., texture2D(mask, v + d1).r) * m.r).rgb;
     s = mix(s0, s1, abs(2. * p0 - 1.));
+#ifdef RAIN
     // Relámpago lejano: ilumina las nubes desde adentro, más las claras.
     vec2 q = (v - bolt.yz) * vec2(1.5, 1.9);
     s += (s * 1.5 + .03) * vec3(.85, .85, 1.1) * bolt.x * exp(-dot(q, q) * 5.) * m.r;
+#endif
   }
+#endif
+#ifdef RAIN
   // Anillos de las gotas en los charcos.
   vec2 g = vec2(v.x * 26., (v.y - hor) * 60. / (.55 + near));
   vec2 cell = floor(g);
@@ -177,13 +185,13 @@ export function boltAt(time) {
   return [force * (.6 + .4 * r(2)), .5 + .42 * r(3), .1 + .3 * r(4)];
 }
 
-// Qué escena va con cada canción: la que lleva su archivo en «track», si hay una; si no,
+// Qué escena va con cada canción: la que lleva su archivo en «track» (uno o una lista); si no hay,
 // las que tienen «mood» son para las canciones de ese ánimo y las demás para el resto.
 // Dentro de cada grupo se turnan.
 export function pickScenes(tracks, scenes) {
   const turn = {}, shared = scenes.filter(s => !s.track);
   return tracks.map(({ mood, src }) => {
-    const only = scenes.find(s => s.track && s.track === src?.split("/").pop());
+    const only = scenes.find(s => s.track && [s.track].flat().includes(src?.split("/").pop()));
     if (only) return only;
     const own = shared.filter(s => s.mood && s.mood === mood), key = own.length ? mood : "";
     const pool = own.length ? own : shared.filter(s => !s.mood);
@@ -241,7 +249,7 @@ export function createStage(canvas) {
       wanted = next;
       const pics = await Promise.all([loadImage(dir + next.image), loadImage(dir + next.mask)]);
       if (wanted !== next) return;
-      const define = { snow: "#define SNOW\n", rain: "#define RAIN\n" }[next.effect] || "";
+      const define = { snow: "#define SNOW\n", rain: "#define SKY\n#define RAIN\n", clouds: "#define SKY\n" }[next.effect] || "";
       const count = Math.min(256, next.drops || next.snow || next.leaves || 0);
       const back = program("back", VERT, FRAG, define), fall = count ? program("fall", FALL_VERT, FALL_FRAG, define) : null;
       pics.forEach((pic, i) => {
