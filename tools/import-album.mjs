@@ -27,9 +27,11 @@ if (!world) { console.error(`No existe el mundo «${id}» en data.js`); process.
 
 const dir = new URL(`../albums/${id}/`, import.meta.url);
 const hasSubs = src => existsSync(new URL("subs/" + src.split("/").pop().replace(/\.mp3$/, ".json"), dir));
+// Títulos que en data.js tienen un error de tipeo. Se puede borrar cuando se corrija allá.
+const FIXED = { "Zorito, zorito": "Zorrito, zorrito" };
 const seconds = d => d.split(":").reduce((a, x) => a * 60 + +x, 0);
 const tracks = world.discs.flatMap((d, disc) => d.tracks.map((t, k) => ({
-  title: t.t + (t.o ? ` (${t.o})` : ""),
+  title: (FIXED[t.t] || t.t) + (t.o ? ` (${t.o})` : ""),
   seconds: seconds(t.d),
   src: new URL(t.src, SITE).href,
   ...(d.mood?.[k] && { mood: d.mood[k] }), // A amor, L lluvia, F lucha, M misterio, E esperanza
