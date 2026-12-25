@@ -105,7 +105,8 @@
    "title": "I tuoi occhi",
    "seconds": 192,
    "src": "https://robertfader4-pixel.github.io/radiofader-musica/audio/music/it/i-tuoi-occhi.mp3",
-   "mood": "E"
+   "mood": "E",
+   "subs": true
   },
   {
    "title": "Sale e gelsomino",
