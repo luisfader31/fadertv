@@ -1,10 +1,8 @@
 [
  {
   "track": [
-   "01-otono-mendocino.mp3",
    "09-buen-despertar.mp3",
    "10-nuestra-manana.mp3",
-   "11-amor-y-arte.mp3",
    "19-ay-mendoza.mp3"
   ],
   "image": "mate.webp",
@@ -40,8 +38,7 @@
  {
   "track": [
    "04-los-andes.mp3",
-   "08-paz.mp3",
-   "17-en-la-cumbre-de-tu-amor.mp3"
+   "08-paz.mp3"
   ],
   "image": "avion.webp",
   "mask": "avion-mascara.webp",
@@ -80,9 +77,6 @@
  {
   "track": [
    "06-caen-las-hojas.mp3",
-   "16-instantes-de-eternidad.mp3",
-   "20-la-sangre-tiene-un-rio.mp3",
-   "21-zorito-zorito.mp3",
    "23-corazon-de-hojalata.mp3"
   ],
   "image": "zorro.webp",
@@ -114,6 +108,59 @@
    [0.6, [0.84, 0.76, 0.92], 1.04],
    [0.8, [0.76, 0.74, 0.98], 0.98],
    [1, [1, 0.96, 0.98], 1]
+  ]
+ },
+ {
+  "track": [
+   "16-instantes-de-eternidad.mp3",
+   "20-la-sangre-tiene-un-rio.mp3"
+  ],
+  "image": "museo.webp",
+  "mask": "museo-mascara.webp",
+  "effect": "dust",
+  "dust": 256,
+  "light": [
+   [0, [1, 1, 1], 1],
+   [0.3, [1.04, 1, 0.94], 1.08],
+   [0.6, [0.92, 0.86, 0.86], 1.14],
+   [0.8, [0.84, 0.82, 0.92], 1.1],
+   [1, [1, 0.98, 0.98], 1]
+  ]
+ },
+ {
+  "track": [
+   "11-amor-y-arte.mp3",
+   "21-zorito-zorito.mp3"
+  ],
+  "image": "caballete.webp",
+  "mask": "caballete-mascara.webp",
+  "effect": "clouds",
+  "horizon": 0.21,
+  "leaves": 16,
+  "light": [
+   [0, [1, 1, 1], 1],
+   [0.3, [1.03, 1, 0.95], 1.05],
+   [0.6, [1.02, 0.92, 0.84], 1.1],
+   [0.85, [0.88, 0.82, 0.92], 1.05],
+   [1, [1, 0.98, 0.98], 1]
+  ]
+ },
+ {
+  "track": [
+   "01-otono-mendocino.mp3",
+   "17-en-la-cumbre-de-tu-amor.mp3"
+  ],
+  "image": "cuaderno.webp",
+  "mask": "cuaderno-mascara.webp",
+  "effect": "clouds",
+  "horizon": 0.33,
+  "leaves": 14,
+  "light": [
+   [0, [1.03, 1.01, 1], 1],
+   [0.3, [1.03, 0.95, 0.92], 1.08],
+   [0.6, [0.86, 0.78, 0.92], 1.05],
+   [0.8, [0.78, 0.75, 0.98], 1],
+   [1, [1.02, 0.98, 0.98], 1]
   ]
  }
 ]

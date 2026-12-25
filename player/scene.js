@@ -40,6 +40,10 @@ void main() {
   float a = sin(v.y * 95. * f + t * 1.5 + sin(v.x * 14. + t * .5) * 1.6 + sin(v.x * 37. - t * .7) * 1.1);
   float c = sin(v.y * 160. * f - t * 1.1 + v.x * 34.);
   vec2 d = vec2(a * .6 + c * .4, c * .5) * vec2(.0016 + .0050 * near, .0014 + .0045 * near);
+#ifdef DUST
+  // Interior con sol: detrás de los vidrios las hojas se mecen con la brisa.
+  d = vec2(sin(t * .9 + v.y * 21. + v.x * 13.) + .5 * sin(t * 1.7 + v.x * 40.), .6 * cos(t * .7 + v.x * 25.)) * .0022;
+#endif
   // Con la máscara en origen y destino, lo que no es agua no se deforma.
   float w = texture2D(mask, v).r;
   w *= smoothstep(.6, 1., texture2D(mask, v + d).r);
@@ -97,7 +101,7 @@ void main() {
   gl_FragColor = vec4(o, 1.);
 }`;
 
-// Hojas, pétalos y copos: un punto por cada uno, con la caída resuelta en la placa.
+// Hojas, pétalos, copos, gotas y polvo: un punto por cada uno, con la caída resuelta en la placa.
 const FALL_VERT = `attribute float n;
 uniform float t, width;
 varying vec4 k;  // ángulo, giro de canto, color, brillo
@@ -117,6 +121,13 @@ void main() {
   float x = h(n * 1.7 + turn) + sin(t * .5 + n) * .012;
   gl_PointSize = width * (.0028 + .0052 * h(n + .3));
   k = vec4(0., 1., 0., .5 + .4 * h(n + .7));
+#elif defined(DUST)
+  // Motas de polvo: flotan casi quietas y brillan de a ratos.
+  float q = t * (.008 + .010 * h(n + .3)) + h(n), turn = floor(q), y = fract(q);
+  float x = h(n * 1.7 + turn) + sin(t * .22 + n) * .02;
+  y += sin(t * .31 + n * 3.) * .012;
+  gl_PointSize = width * (.0024 + .0036 * h(n + .5));
+  k = vec4(0., 1., 0., .35 + .55 * abs(sin(t * .5 + n)));
 #else
   float speed = .045 + .035 * h(n + .3), q = t * speed + h(n);
   float turn = floor(q), y = fract(q) * 1.12 - .06;
@@ -152,6 +163,11 @@ void main() {
   vec2 v = vec2(gl_FragCoord.x / width, 1. - gl_FragCoord.y / (width * .5625));
   float a = smoothstep(.5, .15, length(p)) * k.w * texture2D(mask, v).r;
   gl_FragColor = vec4(mix(vec3(1.), tint, .5), a);
+#elif defined(DUST)
+  // El polvo solo se ve donde da el sol (verde en la máscara).
+  vec2 v = vec2(gl_FragCoord.x / width, 1. - gl_FragCoord.y / (width * .5625));
+  float a = smoothstep(.5, .1, length(p)) * k.w * min(1., texture2D(mask, v).g * 4.);
+  gl_FragColor = vec4(1., .90, .66, a);
 #else
   float c = cos(k.x), s = sin(k.x);
   p = vec2(c * p.x - s * p.y, s * p.x + c * p.y);
@@ -249,8 +265,8 @@ export function createStage(canvas) {
       wanted = next;
       const pics = await Promise.all([loadImage(dir + next.image), loadImage(dir + next.mask)]);
       if (wanted !== next) return;
-      const define = { snow: "#define SNOW\n", rain: "#define SKY\n#define RAIN\n", clouds: "#define SKY\n" }[next.effect] || "";
-      const count = Math.min(256, next.drops || next.snow || next.leaves || 0);
+      const define = { snow: "#define SNOW\n", rain: "#define SKY\n#define RAIN\n", clouds: "#define SKY\n", dust: "#define DUST\n" }[next.effect] || "";
+      const count = Math.min(256, next.drops || next.snow || next.dust || next.leaves || 0);
       const back = program("back", VERT, FRAG, define), fall = count ? program("fall", FALL_VERT, FALL_FRAG, define) : null;
       pics.forEach((pic, i) => {
         gl.activeTexture(gl.TEXTURE0 + i);
