@@ -1,0 +1,154 @@
+{
+ "id": "misterio",
+ "title": "El misterio de los Fader",
+ "author": "Luis Fader",
+ "lang": "es",
+ "discs": [
+  "El misterio de los Fader"
+ ],
+ "tracks": [
+  {
+   "title": "Otoño mendocino",
+   "seconds": 193,
+   "src": "https://luisfader.github.io/misteriofader/audio/01-otono-mendocino.mp3",
+   "mood": "L"
+  },
+  {
+   "title": "Día de invierno (Зимний день)",
+   "seconds": 280,
+   "src": "https://luisfader.github.io/misteriofader/audio/02-dia-de-invierno.mp3",
+   "mood": "L"
+  },
+  {
+   "title": "Amor",
+   "seconds": 187,
+   "src": "https://luisfader.github.io/misteriofader/audio/03-amor.mp3",
+   "mood": "A"
+  },
+  {
+   "title": "Los Andes (Анды)",
+   "seconds": 221,
+   "src": "https://luisfader.github.io/misteriofader/audio/04-los-andes.mp3",
+   "mood": "E"
+  },
+  {
+   "title": "Las Zemlianikas",
+   "seconds": 132,
+   "src": "https://luisfader.github.io/misteriofader/audio/05-las-zemlianikas.mp3",
+   "mood": "E"
+  },
+  {
+   "title": "Caen las hojas",
+   "seconds": 225,
+   "src": "https://luisfader.github.io/misteriofader/audio/06-caen-las-hojas.mp3",
+   "mood": "L"
+  },
+  {
+   "title": "Susurros vespertinos",
+   "seconds": 173,
+   "src": "https://luisfader.github.io/misteriofader/audio/07-susurros-vespertinos.mp3",
+   "mood": "E"
+  },
+  {
+   "title": "Paz",
+   "seconds": 244,
+   "src": "https://luisfader.github.io/misteriofader/audio/08-paz.mp3",
+   "mood": "M"
+  },
+  {
+   "title": "Buen despertar",
+   "seconds": 208,
+   "src": "https://luisfader.github.io/misteriofader/audio/09-buen-despertar.mp3",
+   "mood": "E"
+  },
+  {
+   "title": "Nuestra mañana",
+   "seconds": 229,
+   "src": "https://luisfader.github.io/misteriofader/audio/10-nuestra-manana.mp3",
+   "mood": "E"
+  },
+  {
+   "title": "Amor y arte",
+   "seconds": 211,
+   "src": "https://luisfader.github.io/misteriofader/audio/11-amor-y-arte.mp3",
+   "mood": "A"
+  },
+  {
+   "title": "Noche sin calma (Неспокойной ночи)",
+   "seconds": 174,
+   "src": "https://luisfader.github.io/misteriofader/audio/12-noche-sin-calma.mp3",
+   "mood": "F"
+  },
+  {
+   "title": "Soy feliz con vos",
+   "seconds": 119,
+   "src": "https://luisfader.github.io/misteriofader/audio/13-soy-feliz-con-vos.mp3",
+   "mood": "A"
+  },
+  {
+   "title": "Susurros de mujer",
+   "seconds": 135,
+   "src": "https://luisfader.github.io/misteriofader/audio/14-susurros-de-mujer.mp3",
+   "mood": "A"
+  },
+  {
+   "title": "Aquella vez",
+   "seconds": 150,
+   "src": "https://luisfader.github.io/misteriofader/audio/15-aquella-vez.mp3",
+   "mood": "A"
+  },
+  {
+   "title": "Instantes de eternidad",
+   "seconds": 267,
+   "src": "https://luisfader.github.io/misteriofader/audio/16-instantes-de-eternidad.mp3",
+   "mood": "M"
+  },
+  {
+   "title": "En la cumbre de tu amor",
+   "seconds": 173,
+   "src": "https://luisfader.github.io/misteriofader/audio/17-en-la-cumbre-de-tu-amor.mp3",
+   "mood": "A"
+  },
+  {
+   "title": "Al día siguiente (На следующий день)",
+   "seconds": 202,
+   "src": "https://luisfader.github.io/misteriofader/audio/18-al-dia-siguiente.mp3",
+   "mood": "E"
+  },
+  {
+   "title": "Ay, Mendoza",
+   "seconds": 246,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/misterio/19-ay-mendoza.mp3",
+   "mood": "E",
+   "subs": true
+  },
+  {
+   "title": "La sangre tiene un río",
+   "seconds": 270,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/misterio/20-la-sangre-tiene-un-rio.mp3",
+   "mood": "M",
+   "subs": true
+  },
+  {
+   "title": "Zorito, zorito",
+   "seconds": 167,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/misterio/21-zorito-zorito.mp3",
+   "mood": "E",
+   "subs": true
+  },
+  {
+   "title": "Las dos reinas",
+   "seconds": 140,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/misterio/22-las-dos-reinas.mp3",
+   "mood": "A",
+   "subs": true
+  },
+  {
+   "title": "Corazón de hojalata",
+   "seconds": 208,
+   "src": "https://luisfader.github.io/luisfadermusica/audio/misterio/23-corazon-de-hojalata.mp3",
+   "mood": "F",
+   "subs": true
+  }
+ ]
+}
