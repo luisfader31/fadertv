@@ -61,11 +61,11 @@ test("las canciones misteriosas de Волны любви van con las escenas de 
   assert.equal(new Set(got).size, S.length); // se usan todas
 });
 
-test("cada canción de El misterio de los Fader tiene su imagen y las seis se usan", () => {
+test("cada canción de El misterio de los Fader tiene su imagen y se usan todas", () => {
   const A = JSON.parse(read("albums/misterio/album.json")), S = JSON.parse(read("albums/misterio/scenes.json"));
   const files = A.tracks.map(t => t.src.split("/").pop());
   assert.deepEqual(S.flatMap(s => s.track).sort(), files.sort()); // ninguna falta ni se repite
-  assert.equal(new Set(pickScenes(A.tracks, S)).size, 6);
+  assert.equal(new Set(pickScenes(A.tracks, S)).size, S.length);
 });
 
 test("los relámpagos son suaves: nunca más de uno por ciclo ni cambios bruscos", () => {
