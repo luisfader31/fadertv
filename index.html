@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
-<link rel="stylesheet" href="player/style.css">
-<link rel="stylesheet" href="player/album.css">
+<link rel="stylesheet" href="player/style.css?v=4127059e">
+<link rel="stylesheet" href="player/album.css?v=4127059e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"%3E%3Crect width="32" height="32" rx="8" fill="%23ff3b30"/%3E%3Cg fill="%23fff"%3E%3Crect x="8" y="6" width="2" height="20" rx="1" opacity=".4"/%3E%3Crect x="15" y="6" width="2" height="20" rx="1" opacity=".4"/%3E%3Crect x="22" y="6" width="2" height="20" rx="1" opacity=".4"/%3E%3Crect x="5.5" y="16" width="7" height="4.5" rx="1.5"/%3E%3Crect x="12.5" y="9" width="7" height="4.5" rx="1.5"/%3E%3Crect x="19.5" y="19" width="7" height="4.5" rx="1.5"/%3E%3C/g%3E%3C/svg%3E">
 </head>
 <body>
@@ -116,6 +116,12 @@
   <p>Todos ven lo mismo al mismo tiempo, como en la tele.</p>
   <p>Videos de <a id="src" href="https://www.youtube.com/@LocodelSur" target="_blank" rel="noopener">Luis Fader en YouTube</a></p>
 </footer>
-<script type="module" src="player/tv.js"></script>
+<!-- El número cambia con cada cambio en player/, para que ningún navegador mezcle archivos viejos y nuevos. -->
+<script type="importmap">{ "imports": {
+  "./player/grid.js": "./player/grid.js?v=4127059e",
+  "./player/album.js": "./player/album.js?v=4127059e",
+  "./player/scene.js": "./player/scene.js?v=4127059e"
+} }</script>
+<script type="module" src="player/tv.js?v=4127059e"></script>
 </body>
 </html>

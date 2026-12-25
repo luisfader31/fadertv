@@ -37,6 +37,8 @@ Debajo de la pantalla hay un botón «Escuchar» por disco, que lo pone en lugar
 - `player/album.js`: audio y controles. `player/scene.js`: agua, nieve, hojas, luz y espectro.
 - Para gastar poco: se dibuja a 24 cuadros por segundo y a 1280 px como máximo, nada se dibuja en pausa o con la pestaña oculta, YouTube se detiene mientras suena un disco, y el código, los audios y las escenas se cargan recién al tocar «Escuchar».
 
+Si cambiás algo en `player/`, corré `node tools/version.mjs` antes de publicar: así nadie se queda con una mezcla de archivos viejos y nuevos (`npm test` lo revisa).
+
 Si un disco suma canciones:
 
 ```sh
